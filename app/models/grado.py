@@ -1,7 +1,8 @@
 from dataclasses import dataclass
-
-@dataclass(init=False, repr=False, eq=False)
+from app import db
+@dataclass
 class Grado():
-    nombre: str
-    sigla: str
-    duracion: int
+    __tablename__ = 'grados'
+    nombre: str = db.Column(db.String(100), primary_key=True)
+    sigla: str = db.Column(db.String(10), primary_key=True)
+    duracion: int = db.Column(db.Integer, nullable=False)

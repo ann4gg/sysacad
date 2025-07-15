@@ -1,6 +1,14 @@
-from dataclasses import dataclass 
+from dataclasses import dataclass
+from app import db
 
 
-@dataclass(init=False, repr=False, eq=False)
+@dataclass
 class CategoriaCargo():
-    nombre: str 
+    __tablename__ = 'categorias_cargos'
+    nombre: str = db.Column(db.String(100), primary_key=True)
+    id_cargo: int = db.Column(db.Integer, db.ForeignKey('cargos.id'), nullable=False)
+    
+    #Relaciones
+    cargos = db.relationship('Cargo', back_populates='categoria', lazy='dynamic')
+    
+    

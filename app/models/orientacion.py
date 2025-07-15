@@ -1,12 +1,11 @@
 from dataclasses import dataclass
-from app.models.especialidad import Especialidad
-from app.models.plan import Plan
-from app.models.materia import Materia
+from app import db
 
-@dataclass(init=False, repr=False, eq=False)
+@dataclass
 class Orientacion():
-    nombre: str
-    especialidad: Especialidad
-    plan: Plan
-    materia: Materia
+    __tablename__ = 'orientaciones'
+    nombre: str = db.Column(db.String(100), primary_key=True)
+    especialidad: str = db.Column(db.String(100), primary_key=True)
+    plan: str = db.Column(db.String(100), primary_key=True)
+    materia: str = db.Column(db.String(100), primary_key=True)
 

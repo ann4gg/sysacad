@@ -2,10 +2,13 @@ import logging
 from flask import Flask
 import os
 from flask_sqlalchemy import SQLAlchemy
-from app.config import config
+from app.config import 
+from flask_marshmallow import Marshmallow
+from flask_migrate import Migrate
 
 db = SQLAlchemy()
-
+ma = Marshmallow()
+migrate = Migrate()
 def create_app() -> Flask:
     """
     Using an Application Factory

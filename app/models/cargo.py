@@ -1,10 +1,15 @@
 from dataclasses import dataclass 
-from app.models.categoria_cargo import CategoriaCargo
-from app.models.tipo_dedicacion import TipoDedicacion
+from app import db
 
-@dataclass(init=False, repr=False, eq=False)
-class Cargo():
-    nombre: str 
-    puntos: int
-    categoria_cargo: CategoriaCargo
-    tipo_dedicacion: TipoDedicacion
+@dataclass
+class Cargo(db.Model):
+    __tablename__ = 'cargos'
+    nombre: str = db.Column(db.String(100), primary_key=True)
+    puntos: int = db.Column(db.Integer, nullable=False)
+    id_categoria: str = db.Column(db.String(100), db.ForeignKey('categorias_cargos.nombre'), nullable=False)
+    id_tipo_dedicacion: str = db.Column(db.String(100), db.ForeignKey('tipos_dedicacion.nombre'), nullable=False)
+
+
+#Relaciones
+categoria = db.relationship('CategoriaCargo', back_populates='cargos')
+tipo_dedicacion = db.relationship('TipoDedicacion', back_populates='cargos')
