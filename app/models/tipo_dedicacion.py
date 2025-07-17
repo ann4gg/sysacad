@@ -3,11 +3,11 @@ from app import db
 
 
 @dataclass
-class TipoDedicacion():
+class TipoDedicacion(db.Model):
     __tablename__ = 'tipos_dedicacion'
-    nombre: str = db.Column(db.String(100), primary_key=True)
+    nombre: str = db.Column(db.String(100))
     observacion: str = db.Column(db.String(100), nullable=True)
-    id_cargo: str = db.Column(db.String(100), db.ForeignKey('cargos.nombre'), nullable=False)
+    id_tipo_dedicacion: int = db.Column(db.Integer, primary_key=True, autoincrement=True)
     
     #Relacion
     cargos = db.relationship('Cargo', back_populates='tipo_dedicacion', lazy='dynamic')

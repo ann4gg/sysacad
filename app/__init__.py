@@ -2,7 +2,7 @@ import logging
 from flask import Flask
 import os
 from flask_sqlalchemy import SQLAlchemy
-from app.config import 
+from app.config.config import factory
 from flask_marshmallow import Marshmallow
 from flask_migrate import Migrate
 
@@ -17,7 +17,7 @@ def create_app() -> Flask:
     app_context = os.getenv('FLASK_CONTEXT')
     #https://flask.palletsprojects.com/en/stable/api/#flask.Flask
     app = Flask(__name__)
-    f = config.factory(app_context if app_context else 'development')
+    f = factory(app_context if app_context else 'development')
     app.config.from_object(f)
     db.init_app(app)
 
