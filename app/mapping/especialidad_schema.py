@@ -1,11 +1,11 @@
 from marshallow import fields, Schema, post_load, validate
-from app.models.departamento import Departamento
+from app.models.especialidad import Especialidad
 
-class DepartamentoSchema(Schema):
-    nombre = fields.String(required=True, validate=validate.Length(max=100))
-    descripcion = fields.String(required=True, validate=validate.Length(max=255))
-    id_facultad = fields.Integer(required=True)
+class EspecialidadSchema(Schema):
+    id = fields.Int(dump_only=True)
+    nombre = fields.Str(required=True, validate=validate.Length(min=1))
+    descripcion = fields.Str(required=False, allow_none=True)
 
     @post_load
-    def make_departamento(self, data, **kwargs):
-        return Departamento(**data)
+    def make_especialidad(self, data, **kwargs):
+        return Especialidad(**data)
