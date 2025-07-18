@@ -1,11 +1,11 @@
 from marshmallow import fields, Schema, post_load, validate
-from app.models.categoria_cargo import CategoriaCargo
+from app.models.grado import Grado
 
-class CategoriaCargoSchema(Schema):
+class GradoSchema(Schema):
     nombre = fields.String(required=True, validate=validate.Length(max=100))
     descripcion = fields.String(required=True, validate=validate.Length(max=255))
     id_facultad = fields.Integer(required=True)
 
     @post_load
-    def make_categoria_cargo(self, data, **kwargs):
-        return CategoriaCargo(**data)
+    def make_grado(self, data, **kwargs):
+        return Grado(**data)
