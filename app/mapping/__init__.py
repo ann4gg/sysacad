@@ -10,3 +10,5 @@ from .materia import Materia
 from .orientacion import Orientacion
 from .plan import Plan
 from .tipo_especialidad import TipoEspecialidad
+from .tipo_documento import TipoDocumento
+from .alumno import Alumno
