@@ -1,5 +1,5 @@
 from flask import jsonify, Blueprint, request
-from app.mapping.tipo_dedicacion_schema import TipoDedicacionMapping
+from app.mapping.tipo_dedicacion_mapping import TipoDedicacionMapping
 from app.services.tipo_dedicacion_service import TipoDedicacionService
 
 tipo_dedicacion_bp = Blueprint('tipo_dedicacion', __name__)

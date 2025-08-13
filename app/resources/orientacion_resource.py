@@ -1,5 +1,5 @@
 from flask import jsonify, Blueprint, request
-from app.mapping.orientacion_schema import OrientacionMapping
+from app.mapping.orientacion_mapping import OrientacionMapping
 from app.services.orientacion_service import OrientacionService
 
 orientacion_bp = Blueprint('orientacion', __name__)

@@ -1,5 +1,5 @@
 from flask import jsonify, Blueprint, request
-from app.mapping.plan_schema import PlanMapping
+from app.mapping.plan_mapping import PlanMapping
 from app.services.plan_service import PlanService
 
 plan_bp = Blueprint('plan', __name__)
