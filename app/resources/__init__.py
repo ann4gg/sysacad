@@ -8,4 +8,8 @@ from .alumno_resource import alumno_bp
 from .grado_resource import grado_bp
 from .tipo_dedicacion_resource import tipo_dedicacion_bp
 from .tipo_especialidad_resource import tipo_especialidad_bp
-# Agrega aquí los demás blueprints que vayas creando
+from .tipo_documento_resource import tipo_documento_bp
+from .plan_resource import plan_bp
+from .orientacion_resource import orientacion_bp
+from .especialidad_resource import especialidad_bp
+from .categoria_cargo_resource import categoria_cargo_bp
