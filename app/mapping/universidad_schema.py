@@ -2,7 +2,7 @@ from marshmallow import Schema, fields
 from app.models.universidad import Universidad
 
 
-class UniversidadMapping(Schema):
+class UniversidadSchema(Schema):
     id = fields.Int()
     nombre = fields.Str()
     direccion = fields.Str()

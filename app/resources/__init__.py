@@ -13,3 +13,4 @@ from .plan_resource import plan_bp
 from .orientacion_resource import orientacion_bp
 from .especialidad_resource import especialidad_bp
 from .categoria_cargo_resource import categoria_cargo_bp
+from .materia_resource import materia_bp

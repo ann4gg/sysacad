@@ -1,4 +1,4 @@
-from marshallow import fields, Schema, post_load, validate
+from marshmallow import fields, Schema, post_load, validate
 from app.models.especialidad import Especialidad
 
 class EspecialidadSchema(Schema):

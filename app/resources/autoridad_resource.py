@@ -1,41 +1,45 @@
 from flask import jsonify, Blueprint, request
+from marshmallow import ValidationError
 from app.mapping.autoridad_schema import AutoridadSchema
-from app.models.autoridad import Autoridad
 from app.services.autoridad_service import AutoridadService
-from app import db
 
 autoridad_bp = Blueprint('autoridad', __name__)
-autoridad_schema = AutoridadSchema()
-autoridades_schema = AutoridadSchema(many=True)
+autoridad_mapping = AutoridadSchema()
 
+# Obtener todas las autoridades
 @autoridad_bp.route('/autoridad', methods=['GET'])
 def buscar_todas():
     autoridades = AutoridadService.buscar_todas()
-    return jsonify(autoridades_schema.dump(autoridades)), 200
+    return autoridad_mapping.dump(autoridades, many=True), 200
 
+# Obtener autoridad por ID
 @autoridad_bp.route('/autoridad/<int:id>', methods=['GET'])
 def buscar_por_id(id):
     autoridad = AutoridadService.buscar_por_id(id)
     if autoridad is None:
         return jsonify({"error": "Autoridad no encontrada"}), 404
-    return jsonify(autoridad_schema.dump(autoridad)), 200
+    return autoridad_mapping.dump(autoridad), 200
 
+# Crear nueva autoridad
 @autoridad_bp.route('/autoridad', methods=['POST'])
 def crear():
-    data = request.get_json()
     try:
-        autoridad = autoridad_schema.load(data)
-    except Exception as e:
-        return jsonify({'error': str(e)}), 400
-    db.session.add(autoridad)
-    db.session.commit()
-    return jsonify(autoridad_schema.dump(autoridad)), 201
+        # Validamos y deserializamos el JSON recibido
+        autoridad_data = autoridad_mapping.load(request.get_json())
+    except ValidationError as err:
+        return jsonify(err.messages), 400
 
+    # Creamos la autoridad en la DB
+    autoridad = AutoridadService.crear(autoridad_data)
+
+    # Devolvemos la autoridad creada en JSON
+    return jsonify(autoridad_mapping.dump(autoridad)), 201
+
+# Borrar autoridad por ID
 @autoridad_bp.route('/autoridad/<int:id>', methods=['DELETE'])
 def borrar_por_id(id):
-    autoridad = AutoridadService.buscar_por_id(id)
-    if not autoridad:
+    eliminado = AutoridadService.borrar_por_id(id)
+    if not eliminado:
         return jsonify({"error": "Autoridad no encontrada"}), 404
-    db.session.delete(autoridad)
-    db.session.commit()
     return jsonify({"mensaje": "Autoridad borrada exitosamente"}), 200
+

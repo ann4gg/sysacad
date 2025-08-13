@@ -1,13 +1,14 @@
 from flask import jsonify, Blueprint, request
-from app.mapping.materia_mapping import MateriaMapping
+from app.mapping.materia_schema import MateriaSchema
 from app.services.materia_service import MateriaService
 
 materia_bp = Blueprint('materia', __name__)
+materia_schema = MateriaSchema()
 
 @materia_bp.route('/materias', methods=['GET'])
 def get_materias():
     materias = MateriaService.get_all_materias()
-    return jsonify([MateriaMapping.to_dict(m) for m in materias]), 200
+    return jsonify([materia_schema.dump(m) for m in materias]), 200
 
 @materia_bp.route('/materias', methods=['POST'])
 def create_materia():

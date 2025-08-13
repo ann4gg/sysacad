@@ -1,14 +1,16 @@
 from flask import jsonify, Blueprint, request
-from app.mapping.materia_mapping import MateriaMapping
-from app.services.materia_service import MateriaService
+from app.mapping.tipo_documento_schema import TipoDocumentoSchema
+from app.services.tipo_documento_service import TipoDocumentoService
+
 
 tipo_documento_bp = Blueprint('tipo_documento', __name__)
+tipo_documento_schema = TipoDocumentoSchema()
 
 @tipo_documento_bp.route('/tipo_documento', methods=['POST'])
 def create_tipo_documento():
     data = request.get_json()
     tipo_documento = MateriaService.create_tipo_documento(**data)
-    return jsonify(MateriaMapping.to_dict(tipo_documento)), 201
+    return jsonify(tipo_documento_schema.dump(tipo_documento)), 201
 
 @tipo_documento_bp.route('/tipo_documento/<int:tipo_documento_id>', methods=['GET'])
 def get_tipo_documento(tipo_documento_id):

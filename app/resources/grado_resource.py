@@ -1,13 +1,15 @@
 from flask import jsonify, Blueprint, request
 from app.services.grado_service import GradoService
-from app.mapping.grado_mapping import GradoMapping
+from app.mapping.grado_schema import GradoSchema 
 
 grado_bp = Blueprint('grado', __name__)
+grado_schema = GradoSchema()  # instanciamos el schema
+
 
 @grado_bp.route('/grados', methods=['GET'])
 def get_grados():
     grados = GradoService.buscar_todas()
-    return jsonify(GradoMapping.listar(grados)), 200
+    return grado_schema.dump(grados, many=True), 200  # usamos dump del schema
 
 @grado_bp.route('/grados/<int:id>', methods=['GET'])
 def get_grado(id):

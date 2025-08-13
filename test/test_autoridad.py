@@ -1,43 +1,108 @@
 import unittest
-from flask import current_app
-from app import create_app
+import json
 import os
-from app.models import Autoridad,Cargo,CategoriaCargo,TipoDedicacion
+from app import create_app, db
+from app.models import Autoridad, Facultad
+from app.resources.autoridad_resource import autoridad_bp  # Importar el blueprint
 
-class AutoridadTestCase(unittest.TestCase):
+class AutoridadResourceTestCase(unittest.TestCase):
 
     def setUp(self):
         os.environ['FLASK_CONTEXT'] = 'testing'
         self.app = create_app()
+        self.app.register_blueprint(autoridad_bp)  # Registrar el blueprint
         self.app_context = self.app.app_context()
         self.app_context.push()
+        self.client = self.app.test_client()
+
+        # Crear DB temporal y agregar una facultad completa
+        db.create_all()
+        facultad = Facultad(
+            nombre="Facultad Test",
+            sigla="FT",
+            abreviatura="FT",
+            directorio="Director Test",
+            codigoPostal="5500",
+            ciudad="San Rafael",
+            domicilio="Calle Falsa 123",
+            telefono="123456789",
+            contacto="Contacto Test",
+            email="facultad@test.com"
+        )
+        db.session.add(facultad)
+        db.session.commit()
+        self.facultad_id = facultad.id
 
     def tearDown(self):
+        db.session.remove()
+        db.drop_all()
         self.app_context.pop()
 
-    def test_autoridad_creation(self):
-        autoridad = Autoridad()
-        cargo = Cargo()
-        cargo.categoria_cargo = CategoriaCargo()
-        tipo_dedicacion = TipoDedicacion()
-        autoridad.nombre = "Juan Pérez"
-        autoridad.cargo = cargo   
-        autoridad.telefono = "123456789"
-        autoridad.email = "test@gmail.com"
-        cargo.nombre = "Decano"
-        cargo.puntos = 100
-        cargo.categoria_cargo.nombre = "Categoria 1"
-        tipo_dedicacion.nombre = "Dedicación 1"
-        tipo_dedicacion.observacion = "Observación de prueba"
-        autoridad.tipo_dedicacion = tipo_dedicacion  # Asignación correcta
-        self.assertIsNotNone(autoridad)
-        self.assertEqual(autoridad.nombre, "Juan Pérez")
-        self.assertIsNotNone(autoridad.cargo)
-        self.assertEqual(autoridad.cargo.nombre, "Decano")
-        self.assertEqual(autoridad.telefono, "123456789")
-        self.assertEqual(autoridad.email, "test@gmail.com")
-        self.assertIsNotNone(autoridad.cargo.categoria_cargo)
-        self.assertEqual(autoridad.cargo.categoria_cargo.nombre, "Categoria 1")
-        self.assertIsNotNone(autoridad.tipo_dedicacion)
-        self.assertEqual(tipo_dedicacion.nombre, "Dedicación 1")
-        self.assertEqual(tipo_dedicacion.observacion, "Observación de prueba")
+    def test_crear_autoridad(self):
+        payload = {
+            "nombre": "Autoridad Test",
+            "cargo": "Director",
+            "telefono": "111222333",
+            "email": "autoridad@test.com",
+            "id_facultad": self.facultad_id
+        }
+        response = self.client.post(
+            '/autoridad',
+            data=json.dumps(payload),
+            content_type='application/json'
+        )
+        self.assertEqual(response.status_code, 201)
+        data = json.loads(response.data)
+        self.assertEqual(data['nombre'], "Autoridad Test")
+        self.assertEqual(data['cargo'], "Director")
+
+    def test_buscar_todas_autoridades(self):
+        autoridad = Autoridad(
+            nombre="Test 1",
+            cargo="Director",
+            telefono="111111",
+            email="test1@test.com",
+            id_facultad=self.facultad_id
+        )
+        db.session.add(autoridad)
+        db.session.commit()
+
+        response = self.client.get('/autoridad')
+        self.assertEqual(response.status_code, 200)
+        data = json.loads(response.data)
+        self.assertTrue(len(data) >= 1)
+
+    def test_buscar_por_id_autoridad(self):
+        autoridad = Autoridad(
+            nombre="Test 2",
+            cargo="Decano",
+            telefono="222222",
+            email="test2@test.com",
+            id_facultad=self.facultad_id
+        )
+        db.session.add(autoridad)
+        db.session.commit()
+
+        response = self.client.get(f'/autoridad/{autoridad.id}')
+        self.assertEqual(response.status_code, 200)
+        data = json.loads(response.data)
+        self.assertEqual(data['nombre'], "Test 2")
+
+    def test_borrar_autoridad(self):
+        autoridad = Autoridad(
+            nombre="Test 3",
+            cargo="Secretario",
+            telefono="333333",
+            email="test3@test.com",
+            id_facultad=self.facultad_id
+        )
+        db.session.add(autoridad)
+        db.session.commit()
+
+        response = self.client.delete(f'/autoridad/{autoridad.id}')
+        self.assertEqual(response.status_code, 200)
+        data = json.loads(response.data)
+        self.assertEqual(data['mensaje'], "Autoridad borrada exitosamente" if 'mensaje' in data else None)
+
+if __name__ == '__main__':
+    unittest.main()

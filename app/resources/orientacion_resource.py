@@ -1,14 +1,15 @@
 from flask import jsonify, Blueprint, request
-from app.mapping.orientacion_mapping import OrientacionMapping
+from app.mapping.orientacion_schema import OrientacionSchema
 from app.services.orientacion_service import OrientacionService
 
 orientacion_bp = Blueprint('orientacion', __name__)
+orientacion_schema = OrientacionSchema()
 
 @orientacion_bp.route('/orientaciones', methods=['POST'])
 def create_orientacion():
     data = request.get_json()
     orientacion = OrientacionService.create_orientacion(**data)
-    return jsonify(OrientacionMapping.to_dict(orientacion)), 201
+    return jsonify(orientacion_schema.dump(orientacion)), 201
 
 @orientacion_bp.route('/orientaciones/<int:orientacion_id>', methods=['GET'])
 def get_orientacion(orientacion_id):

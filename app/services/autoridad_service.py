@@ -12,7 +12,11 @@ class AutoridadService:
 
     @staticmethod
     def crear(data):
-        autoridad = Autoridad(**data)
+        # Permite recibir un dict o un objeto Autoridad
+        if isinstance(data, Autoridad):
+            autoridad = data
+        else:
+            autoridad = Autoridad(**data)
         db.session.add(autoridad)
         db.session.commit()
         return autoridad

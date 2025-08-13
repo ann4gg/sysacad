@@ -18,7 +18,7 @@ def get_alumno(numero_legajo):
     if not alumno:
         return jsonify({'error': 'Alumno no encontrado'}), 404
     return jsonify(alumno_schema.dump(alumno)), 200
-
+ 
 @alumno_bp.route('/alumnos', methods=['POST'])
 def create_alumno():
     data = request.get_json()

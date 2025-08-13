@@ -1,7 +1,7 @@
 from marshmallow import fields, Schema, post_load, validate
 from app.models.autoridad import Autoridad
 
-class Autoridadschema(Schema):
+class AutoridadSchema(Schema):
     nombre= fields.String(required=True, validate=validate.Length(max=100))
     cargo = fields.String(required=True, validate=validate.Length(max=100))
     telefono = fields.String(required=True, validate=validate.Length(max=20))

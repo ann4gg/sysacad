@@ -1,7 +1,7 @@
 from flask import Blueprint, jsonify, request
 from app.mapping.especialidad_schema import EspecialidadSchema
 from app.models.especialidad import Especialidad
-from app.services.tipo_especialidad_service import EspecialidadService
+from app.services.especialidad_service import EspecialidadService
 from app import db
 
 especialidad_bp = Blueprint('especialidad', __name__)

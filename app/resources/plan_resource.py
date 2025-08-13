@@ -1,14 +1,15 @@
 from flask import jsonify, Blueprint, request
-from app.mapping.plan_mapping import PlanMapping
+from app.mapping.plan_schema import PlanSchema
 from app.services.plan_service import PlanService
 
 plan_bp = Blueprint('plan', __name__)
+plan_schema = PlanSchema()
 
 @plan_bp.route('/planes', methods=['POST'])
 def create_plan():
     data = request.get_json()
     plan = PlanService.create_plan(**data)
-    return jsonify(PlanMapping.to_dict(plan)), 201
+    return jsonify(plan_schema.dump(plan)), 201
 
 @plan_bp.route('/planes/<int:plan_id>', methods=['GET'])
 def get_plan(plan_id):
