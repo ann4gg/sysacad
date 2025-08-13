@@ -10,6 +10,11 @@ class Config(object):
     TESTING = False
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_RECORD_QUERIES = True
+    HASHIDS_MIN_LENGTH : str | None = os.environ.get('HASHIDS_MIN_LENGTH')
+    HASHIDS_ALPHABET : str | None = os.environ.get('HASHIDS_ALPHABET')
+    HASHIDS_SALT : str | None = os.environ.get('HASHIDS_SALT')
+    SECRET_KEY = os.environ.get('SECRET_KEY')
+
     
     @staticmethod
     def init_app(app):
@@ -19,7 +24,7 @@ class TestConfig(Config):
     TESTING = True
     DEBUG = True
     SQLALCHEMY_TRACK_MODIFICATIONS = True
-    SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
+    SQLALCHEMY_DATABASE_URI = os.environ.get('TEST_DATABASE_URI')
     
 class DevelopmentConfig(Config):
     TESTING = True

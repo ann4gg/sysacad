@@ -5,10 +5,13 @@ from flask_sqlalchemy import SQLAlchemy
 from app.config.config import factory
 from flask_marshmallow import Marshmallow
 from flask_migrate import Migrate
+from flask_hashids import Hashids
 
 db = SQLAlchemy()
 ma = Marshmallow()
 migrate = Migrate()
+hashids = Hashids()
+
 def create_app() -> Flask:
     """
     Using an Application Factory
@@ -19,7 +22,9 @@ def create_app() -> Flask:
     app = Flask(__name__)
     f = factory(app_context if app_context else 'development')
     app.config.from_object(f)
+    
     db.init_app(app)
+    hashids.init_app(app)
 
     @app.shell_context_processor    
     def ctx():
