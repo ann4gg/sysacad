@@ -1,2 +1,52 @@
 # SYSACAD
 
+Este proyecto es una API REST desarrollada con Flask y se ha construido bajo la filosofia TDD
+su objetivo es gestionar usuarios y sus tareas
+
+## Tecnologías
+
+**Python:** lenguaje de programación principal
+
+**Flask:** framework utilizado para el backend.
+
+**HTML5, CSS3:** framework utilizado para el frontend.
+
+**SQLAlchemy:** ORM (Object-Relational Mapping) para la interacción con la base de datos.
+
+**PostgreSQL:** sistema de gestión de base de datos relacional.
+
+
+
+##Ejecucion
+Para ejecutar este proyecto debe tener instalado Python 3.12.
+Una vez clonado el repositorio. Lo primero que deberá hacer es ingresar a la carpeta backend y crear un archivo ".env" siguiendo lo mostrado en el archivo "env_example".
+
+Crear un entorno virtual.
+```bash
+  python -m venv venv
+```
+
+Para activarlo:
+```bash
+  venv/Scripts/activate
+```
+
+Una vez activado, es necesario instalar los paquetes necesarios para el correcto funcionamiento de la aplicación.
+```bash
+  pip install -r requirements.txt
+```
+
+Con los paquetes instalados deberá crear la base de datos relacional utilizando el siguiente comando:
+```bash
+  flask db upgrade
+```
+
+Con todo listo ya podrá iniciar la aplicación con:
+```bash
+  python app.py
+```
+
+## Autores
+
+- [@agustin_salinas](https://github.com/Salinas5)
+- [juliana_bustos](https://github.com/julib)
