@@ -1,5 +1,5 @@
 from app import db
-from app.models.autoridad import Cargo
+from app.models.cargo import Cargo
 
 class CargoRepository:
     """"
@@ -12,12 +12,12 @@ class CargoRepository:
         return cargo
 
     @staticmethod
-    def buscar_cargo_por_id(id: int) -> Cargo:
-        return db.session.query(Cargo).filter_by(idCargo=id).first()
+    def buscar_por_nombre(nombre: str) -> Cargo:
+        return Cargo.query.filter_by(nombre=nombre).first()
 
     @staticmethod
     def listar_cargo() -> list[Cargo]:
-        return db.session.query(Cargo).all()
+        return Cargo.query.all()
 
     @staticmethod
     def actualizar_cargo(cargo: Cargo) -> Cargo:
@@ -27,10 +27,10 @@ class CargoRepository:
         return cargo_existente
 
     @staticmethod
-    def borrar_por_id(id: int) -> Cargo:
-        cargo = db.session.query(Cargo).filter_by(idCargo=id).first()
+    def borrar_por_nombre(nombre: str) -> bool:
+        cargo = Cargo.query.filter_by(nombre=nombre).first()
         if not cargo:
-            return None
+            return False
         db.session.delete(cargo)
         db.session.commit()
-        return cargo
+        return True
