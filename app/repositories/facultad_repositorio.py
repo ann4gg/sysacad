@@ -2,32 +2,31 @@ from app import db
 from app.models import Facultad
 
 class FacultadRepository:
-    """
-    Clase de repositorio para la entidad Facultad.
-    """
+    """Repositorio para la entidad Facultad."""
+
     @staticmethod
-    def crear_facultad(facultad):
+    def crear(facultad: Facultad) -> Facultad:
         db.session.add(facultad)
         db.session.commit()
-        
+        return facultad
+
     @staticmethod
-    def buscar_por_id(id: int):
-        return db.session.query(Facultad).filter_by(id=id).first()
-    
+    def buscar_por_id(id_facultad: int) -> Facultad | None:
+        return Facultad.query.get(id_facultad)
+
     @staticmethod
-    def buscar_todos():
-        return db.session.query(Facultad).all()
-    
+    def buscar_todos() -> list[Facultad]:
+        return Facultad.query.all()
+
     @staticmethod
-    def actualizar_facultad(facultad) -> Facultad:
+    def actualizar(facultad: Facultad) -> Facultad | None:
         facultad_existente = db.session.merge(facultad)
-        if not facultad_existente:
-            return None
+        db.session.commit()
         return facultad_existente
-    
+
     @staticmethod
-    def borrar_por_id(id: int) -> Facultad:
-        facultad = db.session.query(Facultad).filter_by(id=id).first()
+    def borrar_por_id(id_facultad: int) -> Facultad | None:
+        facultad = Facultad.query.get(id_facultad)
         if not facultad:
             return None
         db.session.delete(facultad)

@@ -5,7 +5,7 @@ from app import db
 class Departamento(db.Model):
     __tablename__ = 'departamentos'
     
-    id: int = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    id_departamento: int = db.Column(db.Integer, primary_key=True, autoincrement=True)
     nombre: str = db.Column(db.String(100), nullable=False)
     codigo: str = db.Column(db.String(20), nullable=False, unique=True)
     observacion: str = db.Column(db.String(100), nullable=True)
