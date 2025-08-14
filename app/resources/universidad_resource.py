@@ -38,8 +38,8 @@ def actualizar(id):
     return jsonify("Universidad actualizada exitosamente"), 200
 
 def sanitizar_universidad_entrada(request):
-  universidad = universidad_mapping.load(request.get_json())
-  universidad.nombre = escape(universidad.nombre)
-  universidad.sigla = escape(universidad.sigla)
-  universidad.tipo = escape(universidad.tipo) 
-  return universidad
+    universidad = universidad_mapping.load(request.get_json())
+    universidad.nombre = escape(universidad.nombre)
+    universidad.sigla = escape(universidad.sigla)
+    universidad.tipo = escape(universidad.tipo) 
+    return universidad

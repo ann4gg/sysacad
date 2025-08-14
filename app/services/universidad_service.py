@@ -2,10 +2,10 @@ from app.models import Universidad
 from app import db
 from app.repositories.universidad_repositorio import UniversidadRepository
 
-""""
+"""
 debo pasar las instancias a repositories para el service solo se encarga
 de la lógica de negocio y delega el acceso a datos al repository 
-""""
+"""
 
 class UniversidadService:
     @staticmethod

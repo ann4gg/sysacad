@@ -25,6 +25,10 @@ class TestConfig(Config):
     DEBUG = True
     SQLALCHEMY_TRACK_MODIFICATIONS = True
     SQLALCHEMY_DATABASE_URI = os.environ.get('TEST_DATABASE_URI')
+    # Valores para Hashids que no dependan del .env
+    HASHIDS_ALPHABET = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890'
+    HASHIDS_MIN_LENGTH = 8
+    HASHIDS_SALT = 'testing_salt'
     
 class DevelopmentConfig(Config):
     TESTING = True
