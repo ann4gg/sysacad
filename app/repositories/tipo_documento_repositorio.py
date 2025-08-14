@@ -2,40 +2,32 @@ from app import db
 from app.models import TipoDocumento
 
 class TipoDocumentoRepository:
-    
+
     @staticmethod
-    def crear_tipo_documento(tipo_documento):
-        """Crea un nuevo tipo de documento en la base de datos"""
+    def crear(tipo_documento: TipoDocumento) -> TipoDocumento:
         db.session.add(tipo_documento)
         db.session.commit()
         return tipo_documento
-    
+
     @staticmethod
-    def buscar_todos():
-        """Obtiene todos los tipos de documentos"""
+    def buscar_por_id(dni: int) -> TipoDocumento | None:
+        return TipoDocumento.query.get(dni)
+
+    @staticmethod
+    def buscar_todos() -> list[TipoDocumento]:
         return TipoDocumento.query.all()
-    
+
     @staticmethod
-    def buscar_documento_id(tipo_documento_id):
-        """Obtiene un tipo de documento por su ID"""
-        return TipoDocumento.query.get(tipo_documento_id)
-    
+    def actualizar(tipo_documento: TipoDocumento) -> TipoDocumento | None:
+        tipo_documento_existente = db.session.merge(tipo_documento)
+        db.session.commit()
+        return tipo_documento_existente
+
     @staticmethod
-    def actualizar_tipo_documento(tipo_documento):
-        """Actualiza un tipo de documento existente"""
+    def borrar_por_id(dni: int) -> TipoDocumento | None:
+        tipo_documento = TipoDocumento.query.get(dni)
+        if not tipo_documento:
+            return None
+        db.session.delete(tipo_documento)
         db.session.commit()
         return tipo_documento
-    
-    @staticmethod
-    def borrar_tipo_documento_id(tipo_documento_id):
-        """Elimina un tipo de documento por su ID"""
-        tipo_documento = TipoDocumentoRepository.buscar_documento_id(tipo_documento_id)
-        if tipo_documento:
-            db.session.delete(tipo_documento)
-            db.session.commit()
-        return True
-    
-    @staticmethod
-    def buscar_por_nombre(nombre):
-        """Busca un tipo de documento por su nombre"""
-        return TipoDocumento.query.filter_by(nombre=nombre).first()

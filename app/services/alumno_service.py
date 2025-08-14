@@ -7,8 +7,8 @@ class AlumnoService:
         return Alumno.query.all()
 
     @staticmethod
-    def buscar_por_id(id_alumno):
-        return Alumno.query.get(id_alumno)
+    def buscar_por_id(alumno_id: int):
+        return Alumno.query.get(alumno_id)
 
     @staticmethod
     def crear(data):
@@ -18,8 +18,8 @@ class AlumnoService:
         return nuevo_alumno
 
     @staticmethod
-    def borrar_por_id(id_alumno):
-        alumno = Alumno.query.get(id_alumno)
+    def borrar_por_id(alumno_id: int):
+        alumno = Alumno.query.get(alumno_id)
         if alumno:
             db.session.delete(alumno)
             db.session.commit()

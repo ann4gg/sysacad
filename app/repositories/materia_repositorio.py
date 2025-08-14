@@ -1,33 +1,30 @@
 from app import db
-from app.models import Materia 
+from app.models import Materia
 
 class MateriaRepository:
-    """
-    Clase de repositorio para la entidad Materia.
-    """
     @staticmethod
-    def crear(materia: Materia):
+    def crear(materia: Materia) -> Materia:
         db.session.add(materia)
         db.session.commit()
-    
-    @staticmethod    
-    def buscar_por_id(id: int) -> Materia:
-        return db.session.query(Materia).filter_by(id=id).first()
-    
+        return materia
+
+    @staticmethod
+    def buscar_por_id(id_materia: int) -> Materia | None:
+        return Materia.query.get(id_materia)
+
     @staticmethod
     def buscar_todos() -> list[Materia]:
-        return db.session.query(Materia).all()
-    
+        return Materia.query.all()
+
     @staticmethod
-    def actualizar_materia(materia: Materia) -> Materia:
+    def actualizar(materia: Materia) -> Materia | None:
         materia_existente = db.session.merge(materia)
-        if not materia_existente:
-            return None
+        db.session.commit()
         return materia_existente
-    
+
     @staticmethod
-    def borrar_por_id(id: int) -> Materia:
-        materia = db.session.query(Materia).filter_by(id=id).first()
+    def borrar_por_id(id_materia: int) -> Materia | None:
+        materia = Materia.query.get(id_materia)
         if not materia:
             return None
         db.session.delete(materia)

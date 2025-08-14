@@ -2,34 +2,33 @@ from app import db
 from app.models import TipoDedicacion
 
 class TipoDedicacionRepository:
-    """
-    Clase de Repositorio para la entidad TipoDedicacion
-    """
+    """Repositorio para la entidad TipoDedicacion"""
+
     @staticmethod
-    def crear (tipo_dedicacion):
+    def crear(tipo_dedicacion: TipoDedicacion) -> TipoDedicacion:
         db.session.add(tipo_dedicacion)
         db.session.commit()
+        return tipo_dedicacion
 
     @staticmethod
-    def buscar_por_id (id: int):
-        return db.session.query(TipoDedicacion).filter_by(id=id).first()
+    def buscar_por_id(id_tipo: int) -> TipoDedicacion | None:
+        return TipoDedicacion.query.get(id_tipo)
 
     @staticmethod
-    def buscar_todos():
-        return db.session.query(TipoDedicacion).all()
+    def buscar_todos() -> list[TipoDedicacion]:
+        return TipoDedicacion.query.all()
 
     @staticmethod
-    def actualizar_tipo_dedicacion(tipo_dedicacion)-> TipoDedicacion:
-        tipo_dedicacion_existente = db.session.merge(tipo_dedicacion)
-        if not tipo_dedicacion_existente:
-            return None
-        return tipo_dedicacion_existente
+    def actualizar(tipo_dedicacion: TipoDedicacion) -> TipoDedicacion | None:
+        tipo_existente = db.session.merge(tipo_dedicacion)
+        db.session.commit()
+        return tipo_existente
 
     @staticmethod
-    def borrar_por_id(id:int) -> TipoDedicacion:
-        tipo_dedicacion = db.session.query(TipoDedicacion).filter_by(id=id).first()
+    def borrar_por_id(id_tipo: int) -> TipoDedicacion | None:
+        tipo_dedicacion = TipoDedicacion.query.get(id_tipo)
         if not tipo_dedicacion:
-             return None
+            return None
         db.session.delete(tipo_dedicacion)
         db.session.commit()
         return tipo_dedicacion
