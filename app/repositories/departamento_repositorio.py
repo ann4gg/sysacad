@@ -2,32 +2,31 @@ from app import db
 from app.models import Departamento
 
 class DepartamentoRepository:
-    """
-    clase de repositorio para la entidad Departamento.
-    """
+    """Repositorio para la entidad Departamento."""
+
     @staticmethod
-    def crear(departamento):
+    def crear(departamento: Departamento) -> Departamento:
         db.session.add(departamento)
         db.session.commit()
-    
-    @staticmethod    
-    def buscar_por_id(id: int):
-        return db.session.query(Departamento).filter_by(id=id).first()
-    
+        return departamento
+
     @staticmethod
-    def buscar_todos():
-        return db.session.query(Departamento).all()
-    
+    def buscar_por_id(id_departamento: int) -> Departamento | None:
+        return Departamento.query.get(id_departamento)
+
     @staticmethod
-    def actualizar_departamento(departamento) -> Departamento:
+    def buscar_todos() -> list[Departamento]:
+        return Departamento.query.all()
+
+    @staticmethod
+    def actualizar(departamento: Departamento) -> Departamento | None:
         departamento_existente = db.session.merge(departamento)
-        if not departamento_existente:
-            return None
+        db.session.commit()
         return departamento_existente
-    
+
     @staticmethod
-    def borrar_por_id(id: int) -> Departamento:
-        departamento = db.session.query(Departamento).filter_by(id=id).first()
+    def borrar_por_id(id_departamento: int) -> Departamento | None:
+        departamento = Departamento.query.get(id_departamento)
         if not departamento:
             return None
         db.session.delete(departamento)
