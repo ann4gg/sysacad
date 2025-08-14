@@ -1,7 +1,10 @@
 from flask import jsonify, Blueprint, request
-from marshmallow import ValidationError
 from app.mapping.universidad_schema import UniversidadSchema
 from app.services.universidad_service import UniversidadService
+from markupsafe import escape
+
+# from app.validators import validate_with (luego de hacer validators)
+#corregir services
 
 universidad_bp = Blueprint('universidad', __name__)
 universidad_mapping = UniversidadSchema()
@@ -11,25 +14,32 @@ def buscar_todos():
     universidades = UniversidadService.buscar_todos()
     return universidad_mapping.dump(universidades, many=True), 200
 
-@universidad_bp.route('/universidad/<int:id>', methods=['GET'])
+@universidad_bp.route('/universidad/<hashid:id>', methods=['GET'])
 def buscar_por_id(id):
-    universidad = UniversidadService.buscar_por_id(id)
-    if universidad is None:
-        return jsonify({"error": "Universidad no encontrada"}), 404
+    universidad = UniversidadService.buscar_universidad(id)
     return universidad_mapping.dump(universidad), 200
 
 @universidad_bp.route('/universidad', methods=['POST'])
 def crear():
-    try:
-        universidad = universidad_mapping.load(request.get_json())
-    except ValidationError as err:
-        return jsonify(err.messages), 400
+    universidad = universidad_mapping.load(request.get_json())
     UniversidadService.crear(universidad)
-    return jsonify({"mensaje": "Universidad creada exitosamente"}), 201
+    return jsonify({"mensaje": "Universidad creada exitosamente"}), 201 #201 significa creado exitosamente
 
-@universidad_bp.route('/universidad/<int:id>', methods=['DELETE'])
+@universidad_bp.route('/universidad/<hashid:id>', methods=['DELETE'])
 def borrar_por_id(id):
-    eliminado = UniversidadService.borrar_por_id(id)
-    if not eliminado:
-        return jsonify({"error": "Universidad no encontrada"}), 404
-    return jsonify({"mensaje": "Universidad borrada exitosamente"}), 200
+    universidad = UniversidadService.borrar_por_id(id)
+    return jsonify("Universidad borrada exitosamente"), 200 #200 significa que se borro exitosament
+
+@universidad_bp.route('/universidad/<hashid:id>', methods=['PUT'])
+#@validate_with(UniversidadMapping) #validar acciones con marshmallow 
+def actualizar(id):
+    universidad = universidad_mapping.load(request.get_json()) #cada vez que se llama al load sanitiza
+    UniversidadService.actualizar_universidad(universidad, id)
+    return jsonify("Universidad actualizada exitosamente"), 200
+
+def sanitizar_universidad_entrada(request):
+  universidad = universidad_mapping.load(request.get_json())
+  universidad.nombre = escape(universidad.nombre)
+  universidad.sigla = escape(universidad.sigla)
+  universidad.tipo = escape(universidad.tipo) 
+  return universidad
