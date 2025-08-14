@@ -16,9 +16,12 @@ su objetivo es gestionar usuarios y sus tareas
 **PostgreSQL:** sistema de gestión de base de datos relacional.
 
 
+## Ejecución
 
-##Ejecucion
+Backend:
+
 Para ejecutar este proyecto debe tener instalado Python 3.12.
+
 Una vez clonado el repositorio. Lo primero que deberá hacer es ingresar a la carpeta backend y crear un archivo ".env" siguiendo lo mostrado en el archivo "env_example".
 
 Crear un entorno virtual.
@@ -45,8 +48,20 @@ Con todo listo ya podrá iniciar la aplicación con:
 ```bash
   python app.py
 ```
+Frontend:
+Para ejecutar este proyecto debe tener instalado Node.js >= 16.x y npm.
 
-## Autores
+Una vez clonado el repositorio. Lo primero que deberá hacer es ingresar a la carpeta frontend y ejecutar lo siguiente para instalar las dependencias.
+```bash
+  npm install
+```
+Con todo listo ya podrá iniciar la aplicación con:
+```bash
+  npm start
+```
+
+
+
 
 - [@agustin_salinas](https://github.com/Salinas5)
 - [@juliana_bustos](https://github.com/bustosjuliana)
