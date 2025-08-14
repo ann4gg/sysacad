@@ -1,5 +1,4 @@
 from flask import jsonify, Blueprint, request
-from marshmallow import ValidationError
 from app.mapping.universidad_schema import UniversidadSchema
 from app.services.universidad_service import UniversidadService
 from markupsafe import escape

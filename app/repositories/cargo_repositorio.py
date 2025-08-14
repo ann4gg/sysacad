@@ -9,13 +9,14 @@ class CargoRepository:
     def crear(cargo: Cargo):
         db.session.add(cargo)
         db.session.commit()
+        return cargo
 
     @staticmethod
-    def buscar_por_id(id: int) -> Cargo:
+    def buscar_cargo_por_id(id: int) -> Cargo:
         return db.session.query(Cargo).filter_by(idCargo=id).first()
 
     @staticmethod
-    def buscar_todos() -> list[Cargo]:
+    def listar_cargo() -> list[Cargo]:
         return db.session.query(Cargo).all()
 
     @staticmethod
