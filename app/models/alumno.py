@@ -13,3 +13,6 @@ class Alumno(db.Model):
     tipoDocumento: str = db.Column(db.String(20), nullable=False)
     nroDocumento: str = db.Column(db.String(20), nullable=False, unique=True)
     sexo: str = db.Column(db.String(1), nullable=False)
+    id_universidad = db.Column(db.Integer, db.ForeignKey('universidades.id'))
+
+    universidad_rel = db.relationship("Universidad", back_populates="alumnos", foreign_keys=[id_universidad])

@@ -10,5 +10,5 @@ class Universidad(HashidMixin, db.Model):
     sigla = db.Column(db.String(100), nullable=False, unique=True)
     tipo = db.Column(db.String(20), nullable=False)
     #Relaciones
-    facultades = db.relationship("Facultad", back_populates="universidad")
-    alumnos = db.relationship('Alumno', back_populates='universidad')
+    facultades = db.relationship("Facultad", back_populates="universidad_rel")
+    alumnos = db.relationship('Alumno', back_populates='universidad_rel')

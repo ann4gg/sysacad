@@ -10,12 +10,11 @@ class Config(object):
     TESTING = False
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_RECORD_QUERIES = True
-    HASHIDS_MIN_LENGTH : str | None = os.environ.get('HASHIDS_MIN_LENGTH')
-    HASHIDS_ALPHABET : str | None = os.environ.get('HASHIDS_ALPHABET')
-    HASHIDS_SALT : str | None = os.environ.get('HASHIDS_SALT')
-    SECRET_KEY = os.environ.get('SECRET_KEY')
+    HASHIDS_MIN_LENGTH = int(os.environ.get('HASHIDS_MIN_LENGTH', 8))
+    HASHIDS_ALPHABET = os.environ.get('HASHIDS_ALPHABET', 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890')
+    HASHIDS_SALT = os.environ.get('HASHIDS_SALT', 'default_salt')
+    SECRET_KEY = os.environ.get('SECRET_KEY', 'default_secret_key')
 
-    
     @staticmethod
     def init_app(app):
         pass

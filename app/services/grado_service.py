@@ -25,3 +25,4 @@ class GradoService:
         db.session.delete(grado)
         db.session.commit()
         return True
+    
