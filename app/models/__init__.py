@@ -12,3 +12,5 @@ from .plan import Plan
 from .tipo_especialidad import TipoEspecialidad
 from .tipo_documento import TipoDocumento
 from .alumno import Alumno
+from .universidad import Universidad
+from .tipo_dedicacion import TipoDedicacion
