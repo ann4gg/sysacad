@@ -1,0 +1,14 @@
+SQLALCHEMY_TRACK_MODIFICATIONS = False
+SQLALCHEMY_RECORD_QUERIES = True
+TEST_DATABASE_URI='postgresql+psycopg2://usuario:password@localhost:5432/TEST_SYSACAD'
+PROD_DATABASE_URI='postgresql://usuario:password@localhost:5432/SYSACAD'
+
+# URI PostgreSQL
+DEV_DATABASE_URI = 'postgresql://usuario:contraseña@host:port/database'
+
+# Conector psycopg2
+POSTGRES_DB = 'database'
+POSTGRES_USER = 'usuario'
+POSTGRES_PASSWORD = 'contraseña'
+POSTGRES_HOST = 'host'
+POSTGRES_PORT = 'port'
