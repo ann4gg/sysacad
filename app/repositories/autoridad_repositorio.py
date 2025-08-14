@@ -23,8 +23,8 @@ class AutoridadRepository:
     def borrar_por_id(autoridad_id):
         """Elimina una autoridad por su ID"""
         autoridad = AutoridadRepository.buscar_por_id(autoridad_id)
-        if autoridad:
-            db.session.delete(autoridad)
-            db.session.commit()
-            return True
-        return False
+        if not autoridad:
+            return False
+        db.session.delete(autoridad)
+        db.session.commit()
+        return True
