@@ -21,6 +21,11 @@ class AlumnoRepository:
         return Alumno.query.get(alumno_id)
     
     @staticmethod
+    def buscar_alumno_legajo(nro_legajo):
+        """Obtiene un alumno por su número de legajo"""
+        return Alumno.query.filter_by(nro_legajo=nro_legajo).first()
+    
+    @staticmethod
     def buscar_alumno_dni(dni):
         """Obtiene un alumno por su número de documento"""
         return Alumno.query.filter_by(dni=dni).first()
