@@ -48,20 +48,8 @@ Con todo listo ya podrá iniciar la aplicación con:
 ```bash
   python app.py
 ```
-Frontend:
-Para ejecutar este proyecto debe tener instalado Node.js >= 16.x y npm.
 
-Una vez clonado el repositorio. Lo primero que deberá hacer es ingresar a la carpeta frontend y ejecutar lo siguiente para instalar las dependencias.
-```bash
-  npm install
-```
-Con todo listo ya podrá iniciar la aplicación con:
-```bash
-  npm start
-```
-
-
-
+## Autores
 
 - [@agustin_salinas](https://github.com/Salinas5)
 - [@juliana_bustos](https://github.com/bustosjuliana)
