@@ -49,7 +49,7 @@ Con todo listo ya podrá iniciar la aplicación con:
   python app.py
 ```
 
-
+## Autores
 
 - [@agustin_salinas](https://github.com/Salinas5)
 - [@juliana_bustos](https://github.com/bustosjuliana)
