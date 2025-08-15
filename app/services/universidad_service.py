@@ -1,7 +1,7 @@
 from app.models import Universidad
 from app import db
 from app.repositories.universidad_repositorio import UniversidadRepository
-from services.hashid_service import HashidService
+from app.services.hashid_service import HashidService
 
 hash_service = HashidService()
 

@@ -4,7 +4,7 @@ from app.models.universidad import Universidad
 
 class UniversidadSchema(Schema):
     id = fields.Int()
-    hashid = fields.Str(atribute="hashid", dump_only=True)  
+    hashid = fields.Str(attribute="hashid", dump_only=True)  
     nombre = fields.Str()
     direccion = fields.Str()
     ciudad = fields.Str()
