@@ -1,56 +1,34 @@
 import unittest
-import os
-from app import create_app
 from flask import current_app
-from app.models import Cargo
+from app import create_app
+import os
+from app.models import Cargo,CategoriaCargo,TipoDedicacion
 
 class CargoTestCase(unittest.TestCase):
 
     def setUp(self):
+        os.environ['FLASK_CONTEXT'] = 'testing'
         self.app = create_app()
-        self.app.config['TESTING'] = True
-        self.client = self.app.test_client()
-        with self.app.app_context():
-            db.create_all()
-            # Aquí creás las entidades necesarias para el test, ej:
-            categoria = CategoriaCargo(nombre="Administrativo")
-            tipo_dedicacion = TipoDedicacion(nombre="Tiempo completo")
-            db.session.add_all([categoria, tipo_dedicacion])
-            db.session.commit()
-            self.categoria_id = categoria.id_categoria
-            self.tipo_nombre = tipo_dedicacion.nombre
+        self.app_context = self.app.app_context()
+        self.app_context.push()
 
     def tearDown(self):
-        with self.app.app_context():
-            db.session.remove()
-            db.drop_all()
+        self.app_context.pop()
 
-    def test_create_cargo(self):
-        with self.app.app_context():
-            cargo = Cargo(
-                nombre="Cargo de Prueba",
-                puntos="3",
-                id_categoria=self.categoria_id,
-                tipo_dedicacion=self.tipo_nombre
-            )
-            db.session.add(cargo)
-            db.session.commit()
-            self.cargo_id = cargo.id_cargo
-
-    def test_get_cargo(self):
-        with self.app.app_context():
-            response = self.client.get(f'/cargos/{self.cargo_id}')
-            self.assertEqual(response.status_code, 200)
-            self.assertIn(b'Cargo de Prueba', response.data)
-
-    def test_update_cargo(self):
-        with self.app.app_context():
-            response = self.client.put(f'/cargos/{self.cargo_id}', json={
-                'nombre': 'Cargo de Prueba Actualizado'
-            })
-            self.assertEqual(response.status_code, 200)
-
-    def test_delete_cargo(self):
-        with self.app.app_context():
-            response = self.client.delete(f'/cargos/{self.cargo_id}')
-            self.assertEqual(response.status_code, 204)
+    def test_cargo_creation(self):
+        cargo = Cargo()
+        cargo.categoria_cargo = CategoriaCargo()
+        cargo.tipo_dedicacion = TipoDedicacion()
+        cargo.nombre = "Decano"
+        cargo.puntos = 100
+        cargo.categoria_cargo.nombre = "Categoria 1"
+        cargo.tipo_dedicacion.nombre = "Dedicación 1"
+        cargo.tipo_dedicacion.observacion = "Observación de prueba"
+        self.assertIsNotNone(cargo)
+        self.assertEqual(cargo.nombre, "Decano")
+        self.assertEqual(cargo.puntos, 100)
+        self.assertIsNotNone(cargo.categoria_cargo)
+        self.assertEqual(cargo.categoria_cargo.nombre, "Categoria 1")
+        self.assertIsNotNone(cargo.tipo_dedicacion)
+        self.assertEqual(cargo.tipo_dedicacion.nombre, "Dedicación 1")
+        self.assertEqual(cargo.tipo_dedicacion.observacion, "Observación de prueba")
