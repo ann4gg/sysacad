@@ -29,7 +29,8 @@ class CargoTestCase(unittest.TestCase):
         with self.app.app_context():
             cargo = Cargo(
                 nombre="Cargo de Prueba",
-                id_categoria_cargo=self.categoria_id,
+                puntos="3",
+                id_categoria=self.categoria_id,
                 tipo_dedicacion=self.tipo_nombre
             )
             db.session.add(cargo)

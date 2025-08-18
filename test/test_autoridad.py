@@ -27,7 +27,8 @@ class AutoridadResourceTestCase(unittest.TestCase):
             domicilio="Calle Falsa 123",
             telefono="123456789",
             contacto="Contacto Test",
-            email="facultad@test.com"
+            email="facultad@test.com",
+            id_universidad="5"
         )
         db.session.add(facultad)
         db.session.commit()
@@ -62,7 +63,7 @@ class AutoridadResourceTestCase(unittest.TestCase):
             cargo="Director",
             telefono="111111",
             email="test1@test.com",
-            id_facultad=self.facultad_id
+            id_facultad="5"
         )
         db.session.add(autoridad)
         db.session.commit()
@@ -78,7 +79,7 @@ class AutoridadResourceTestCase(unittest.TestCase):
             cargo="Decano",
             telefono="222222",
             email="test2@test.com",
-            id_facultad=self.facultad_id
+            id_facultad="5"
         )
         db.session.add(autoridad)
         db.session.commit()

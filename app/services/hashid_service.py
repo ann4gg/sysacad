@@ -1,8 +1,14 @@
-import hashids
+from flask import current_app
+from hashids import Hashids
+
 
 class HashidService:
     def __init__(self, salt: str):
-        self.hashids = hashids.Hashids(salt=salt, min_length=8)
+        self.hashids = Hashids(
+            salt=current_app.config['HASHIDS_SALT'],
+            min_length=current_app.config['HASHIDS_MIN_LENGTH'],
+            alphabet=current_app.config['HASHIDS_ALPHABET']
+        )
 
     def encode(self, id: int) -> str:
         return self.hashids.encode(id)

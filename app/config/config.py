@@ -22,8 +22,9 @@ class Config(object):
 class TestConfig(Config):
     TESTING = True
     DEBUG = True
-    SQLALCHEMY_TRACK_MODIFICATIONS = True
-    SQLALCHEMY_DATABASE_URI = os.environ.get('TEST_DATABASE_URI')
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+    SQLALCHEMY_DATABASE_URI = os.environ.get( "DATABASE_URL", 
+        "sqlite:///test.db")
     # Valores para Hashids que no dependan del .env
     HASHIDS_ALPHABET = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890'
     HASHIDS_MIN_LENGTH = 8
