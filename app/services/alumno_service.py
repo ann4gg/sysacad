@@ -1,27 +1,38 @@
-from app.models.alumno import Alumno
-from app import db
+from app.repositories.alumno_repository import AlumnoRepository
+from app import db, cache
+from app.models import Alumno
 
 class AlumnoService:
     @staticmethod
     def buscar_todos():
-        return Alumno.query.all()
+        # Ejemplo con cache
+        alumnos = cache.get("alumnos")
+        if not alumnos:
+            alumnos = AlumnoRepository.buscar_todos()
+            cache.set("alumnos", alumnos)
+        return alumnos
 
     @staticmethod
     def buscar_por_id(alumno_id: int):
-        return Alumno.query.get(alumno_id)
+        alumno = AlumnoRepository.buscar_por_id(alumno_id)
+        if not alumno:
+            raise ValueError(f"Alumno con id {alumno_id} no existe")
+        return alumno
 
     @staticmethod
     def crear(data):
-        nuevo_alumno = Alumno(**data)
-        db.session.add(nuevo_alumno)
-        db.session.commit()
-        return nuevo_alumno
+        # Validaciones antes de crear
+        if "dni" not in data:
+            raise ValueError("El DNI es obligatorio")
+
+        alumno = AlumnoRepository.crear(data)
+        return alumno
 
     @staticmethod
     def borrar_por_id(alumno_id: int):
-        alumno = Alumno.query.get(alumno_id)
-        if alumno:
-            db.session.delete(alumno)
-            db.session.commit()
-            return True
-        return False
+        alumno = AlumnoRepository.buscar_por_id(alumno_id)
+        if not alumno:
+            raise ValueError("No existe el alumno para borrar")
+
+        AlumnoRepository.borrar(alumno)
+        return True
