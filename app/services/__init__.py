@@ -13,3 +13,4 @@ from .tipo_dedicacion_service import TipoDedicacionService
 from .tipo_documento_service import TipoDocumentoService
 from .tipo_especialidad_service import TipoEspecialidadService
 from .universidad_service import UniversidadService
+from .certficado_service import CertificadoService

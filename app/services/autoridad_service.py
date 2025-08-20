@@ -12,10 +12,10 @@ class AutoridadService:
         return nueva_autoridad
 
     @staticmethod
-    def buscar_todas():
+    def buscar_todos():
         autoridades = cache.get("autoridades_todas")
         if autoridades is None:
-            autoridades = AutoridadRepository.buscar_todas()
+            autoridades = AutoridadRepository.buscar_todos()
             cache.set("autoridades_todas", autoridades, timeout=60)
         return autoridades
 
