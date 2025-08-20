@@ -1,27 +1,27 @@
-from app.models.orientacion import Orientacion
-from app import db
+from app.models import Orientacion
+from app.repositories.orientacion_repositorio import OrientacionRepository
 
 class OrientacionService:
-    @staticmethod
-    def buscar_todas():
-        return Orientacion.query.all()
+  @staticmethod
+  def crear(orientacion: Orientacion):
+    OrientacionRepository.crear(orientacion)
+    return orientacion
 
-    @staticmethod
-    def buscar_por_id(id):
-        return Orientacion.query.get(id)
-
-    @staticmethod
-    def crear(data):
-        orientacion = Orientacion(**data)
-        db.session.add(orientacion)
-        db.session.commit()
-        return orientacion
-
-    @staticmethod
-    def borrar_por_id(id):
-        orientacion = Orientacion.query.get(id)
-        if not orientacion:
-            return False
-        db.session.delete(orientacion)
-        db.session.commit()
-        return True
+  @staticmethod
+  def buscar_por_id(id: int):
+    orientacion = OrientacionRepository.buscar_por_id(id)
+    return orientacion
+  
+  @staticmethod
+  def buscar_todas():
+    orientaciones = OrientacionRepository.buscar_todas()
+    return orientaciones
+    
+  @staticmethod
+  def actualizar(orientacion: Orientacion, id: int):
+    OrientacionRepository.actualizar(orientacion, id)
+    return orientacion
+  
+  @staticmethod
+  def borrar_por_id(id: int):
+    orientacion = OrientacionRepository.borrar_por_id(id)

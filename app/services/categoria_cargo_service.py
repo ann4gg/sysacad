@@ -1,27 +1,31 @@
-from app.models.categoria_cargo import CategoriaCargo
-from app import db
+from app.models import CategoriaCargo
+from app.repositories import CategoriaCargoRepository
 
 class CategoriaCargoService:
+    
     @staticmethod
-    def buscar_todos():
-        return CategoriaCargo.query.all()
-
+    def crear_categoria_cargo(categoria_cargo: CategoriaCargo):
+        CategoriaCargoRepository.crear(categoria_cargo)
+    
     @staticmethod
-    def buscar_por_id(id_categoria):
-        return CategoriaCargo.query.get(id_categoria)
-
+    def buscar_por_id(id: int) -> CategoriaCargo:
+        return CategoriaCargoRepository.buscar_por_id(id)
+    
     @staticmethod
-    def crear(data):
-        nueva_categoria = CategoriaCargo(**data)
-        db.session.add(nueva_categoria)
-        db.session.commit()
-        return nueva_categoria
-
+    def buscar_todos() -> list[CategoriaCargo]:
+        return CategoriaCargoRepository.buscar_todos()
+    
     @staticmethod
-    def borrar_por_id(id_categoria):
-        categoria = CategoriaCargo.query.get(id_categoria)
-        if categoria:
-            db.session.delete(categoria)
-            db.session.commit()
-            return True
-        return False
+    def actualizar_categoria_cargo(id: int, categoria_cargo: CategoriaCargo) -> CategoriaCargo:
+        categoria_cargo_existente = CategoriaCargoRepository.buscar_por_id(id)
+        if not categoria_cargo_existente:
+            return None
+        categoria_cargo_existente.nombre = categoria_cargo.nombre
+        return categoria_cargo_existente
+    
+    @staticmethod
+    def borrar_por_id(id: int) -> CategoriaCargo:
+        categoria_cargo = CategoriaCargoRepository.borrar_por_id(id)
+        if not categoria_cargo:
+            return None
+        return categoria_cargo

@@ -1,27 +1,26 @@
-from app.models.cargo import Cargo
+from app.repositories import CargoRepository
 from app import db
 
 class CargoService:
+    
     @staticmethod
-    def buscar_todos():
-        return Cargo.query.all()
-
+    def crear_cargo(cargo: Cargo) -> Cargo:
+        return CargoRepository.crearCargo(cargo)
+    
     @staticmethod
-    def buscar_por_nombre(nombre):
-        return Cargo.query.get(nombre)
-
+    def buscar_cargo_por_id(id: int) -> Cargo | None:
+        return CargoRepository.buscar_cargo_por_id(id)  
+    
     @staticmethod
-    def crear(data):
-        cargo = Cargo(**data)
-        db.session.add(cargo)
-        db.session.commit()
-        return cargo
-
+    def listar_cargos() -> list[Cargo]:
+        return CargoRepository.listar_cargo()
+    
     @staticmethod
-    def borrar_por_nombre(nombre):
-        cargo = Cargo.query.get(nombre)
-        if not cargo:
-            return False
-        db.session.delete(cargo)
-        db.session.commit()
-        return True
+    def actualizar_cargo(id: int, cargo: Cargo):
+        cargo_existente = CargoRepository.buscar_cargo_por_id(id)
+        if not cargo_existente:
+            return None
+        
+    @staticmethod
+    def borrar_por_id(id: int): 
+        return CategoriaCargoRepository.borrar_por_id(id)

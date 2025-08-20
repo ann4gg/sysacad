@@ -1,28 +1,23 @@
-from app.models.grado import Grado
-from app import db
+from app.models import Grado
+from app.repositories.grado_repositorio import GradoRepository
 
 class GradoService:
-    @staticmethod
-    def buscar_todas():
-        return Grado.query.all()
+  @staticmethod
+  def crear(grado: Grado):
+    GradoRepository.crear(grado)
+    return grado
 
-    @staticmethod
-    def buscar_por_id(id):
-        return Grado.query.get(id)
-
-    @staticmethod
-    def crear(data):
-        grado = Grado(**data)
-        db.session.add(grado)
-        db.session.commit()
-        return grado
-
-    @staticmethod
-    def borrar_por_id(id):
-        grado = Grado.query.get(id)
-        if not grado:
-            return False
-        db.session.delete(grado)
-        db.session.commit()
-        return True
+  def buscar_por_id(id: int):
+    grado = GradoRepository.buscar_por_id(id)
+    return grado
     
+  def buscar_todos():
+    grados = GradoRepository.buscar_todos()
+    return grados
+
+  def actualizar(grado: Grado, id: int):
+    GradoRepository.actualizar(grado, id)
+    return grado
+  
+  def borrar_por_id(id: int):
+    grado = GradoRepository.borrar_por_id(id)

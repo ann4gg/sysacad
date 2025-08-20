@@ -1,27 +1,28 @@
-from app.models.especialidad import Especialidad
-from app import db
+from app.models import Especialidad
+from app.repositories import EspecialidadRepository
 
 class EspecialidadService:
+
+    @staticmethod
+    def crear_especialidad(especialidad: Especialidad):
+        EspecialidadRepository.crear_especialidad(especialidad)
+        return especialidad
+
+    @staticmethod
+    def buscar_por_id(id: int):
+        especialidad = EspecialidadRepository.buscar_por_id(id)
+        return especialidad
+
     @staticmethod
     def buscar_todas():
-        return Especialidad.query.all()
+        especialidades = EspecialidadRepository.buscar_todas()
+        return especialidades
 
     @staticmethod
-    def buscar_por_clave(nombre, letra):
-        return Especialidad.query.filter_by(nombre=nombre, letra=letra).first()
+    def actualizar_especialidad(id: int, especialidad: Especialidad):
+        EspecialidadRepository.actualizar_especialidad(id, especialidad)
+        return especialidad
 
     @staticmethod
-    def crear_especialidad(data):
-        nueva_especialidad = Especialidad(**data)
-        db.session.add(nueva_especialidad)
-        db.session.commit()
-        return nueva_especialidad
-
-    @staticmethod
-    def borrar_por_clave(nombre, letra):
-        especialidad = EspecialidadService.buscar_por_clave(nombre, letra)
-        if especialidad:
-            db.session.delete(especialidad)
-            db.session.commit()
-            return True
-        return False
+    def eliminar_especialidad(id: int):
+        EspecialidadRepository.eliminar_especialidad(id)

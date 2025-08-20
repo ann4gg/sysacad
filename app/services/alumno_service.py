@@ -1,38 +1,26 @@
-from app.repositories.alumno_repository import AlumnoRepository
-from app import db, cache
-from app.models import Alumno
+from app.repositories import AlumnoRepository
+from app import db
+
+"""
+Debemos agregar buscar alumno por legajo y dni, tambien agregar para
+obtener certificados de alumno, y actualizar alumno.
+"""
 
 class AlumnoService:
+    
+    @staticmethod
+    def crear_alumno(alumno):
+        """
+        Crea un nuevo alumno
+        :param alumno: Objeto Alumno a crear.
+        :return: Objeto Alumno creado.
+        """
+        return AlumnoRepository.crear_alumno(alumno)
+    
     @staticmethod
     def buscar_todos():
-        # Ejemplo con cache
-        alumnos = cache.get("alumnos")
-        if not alumnos:
-            alumnos = AlumnoRepository.buscar_todos()
-            cache.set("alumnos", alumnos)
-        return alumnos
-
+        return AlumnoRepository.buscar_todos()
+    
     @staticmethod
-    def buscar_por_id(alumno_id: int):
-        alumno = AlumnoRepository.buscar_por_id(alumno_id)
-        if not alumno:
-            raise ValueError(f"Alumno con id {alumno_id} no existe")
-        return alumno
-
-    @staticmethod
-    def crear(data):
-        # Validaciones antes de crear
-        if "dni" not in data:
-            raise ValueError("El DNI es obligatorio")
-
-        alumno = AlumnoRepository.crear(data)
-        return alumno
-
-    @staticmethod
-    def borrar_por_id(alumno_id: int):
-        alumno = AlumnoRepository.buscar_por_id(alumno_id)
-        if not alumno:
-            raise ValueError("No existe el alumno para borrar")
-
-        AlumnoRepository.borrar(alumno)
-        return True
+    def buscar_alumno_id(alumno_id):
+        return AlumnoRepository.buscar_alumno_id(alumno_id)

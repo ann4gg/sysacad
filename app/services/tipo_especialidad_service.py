@@ -1,27 +1,20 @@
-from app.models.tipo_especialidad import TipoEspecialidad
-from app import db
+from app.models import TipoEspecialidad
+from app.repositories.tipo_especialidad_repositorio import TipoEspecialidadRepository
 
 class TipoEspecialidadService:
-    @staticmethod
-    def buscar_todas():
-        return TipoEspecialidad.query.all()
 
     @staticmethod
-    def buscar_por_id(id):
-        return TipoEspecialidad.query.get(id)
-
-    @staticmethod
-    def crear(data):
-        tipo_especialidad = TipoEspecialidad(**data)
-        db.session.add(tipo_especialidad)
-        db.session.commit()
-        return tipo_especialidad
-
-    @staticmethod
-    def borrar_por_id(id):
-        tipo_especialidad = TipoEspecialidad.query.get(id)
-        if not tipo_especialidad:
-            return False
-        db.session.delete(tipo_especialidad)
-        db.session.commit()
-        return True
+    def crear_tipoespecialidad(tipoespecialidad: TipoEspecialidad):
+        TipoEspecialidadRepository.crear(tipoespecialidad)
+        return tipoespecialidad
+    
+    def buscar__por_id(id: int):
+        tipoespecialidad = TipoEspecialidadRepository.buscar_por_id(id)
+        return tipoespecialidad
+    
+    def actualizar_tipoespecialidad(tipoespecialidad: TipoEspecialidad, id: int):
+        TipoEspecialidadRepository.actualizar(tipoespecialidad, id)
+        return tipoespecialidad
+    
+    def borrar_por_id(id: int):
+        tipoespecialidad = TipoEspecialidadRepository.borrar_por_id(id)

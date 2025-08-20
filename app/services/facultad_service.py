@@ -1,27 +1,23 @@
-from app.models.facultad import Facultad
-from app import db
-
+from app.models import Facultad
+from app.repositories.facultad_repositorio import FacultadRepository
 class FacultadService:
-    @staticmethod
-    def buscar_todas():
-        return Facultad.query.all()
 
-    @staticmethod
-    def buscar_por_id(id):
-        return Facultad.query.get(id)
+  @staticmethod
+  def crear(facultad: Facultad):
+    FacultadRepository.crear(facultad)
+    return facultad
 
-    @staticmethod
-    def crear(data):
-        facultad = Facultad(**data)
-        db.session.add(facultad)
-        db.session.commit()
-        return facultad
-
-    @staticmethod
-    def borrar_por_id(id):
-        facultad = Facultad.query.get(id)
-        if not facultad:
-            return False
-        db.session.delete(facultad)
-        db.session.commit()
-        return True
+  def buscar_por_id(id: int):
+    facultad = FacultadRepository.buscar_por_id(id)
+    return facultad
+  
+  def buscar_todos():
+    facultades = FacultadRepository.buscar_todos()
+    return facultades
+    
+  def actualizar(facultad: Facultad, id: int):
+    FacultadRepository.actualizar(facultad, id)
+    return facultad
+  
+  def borrar_por_id(id: int):
+    facultad = FacultadRepository.borrar_por_id(id)
