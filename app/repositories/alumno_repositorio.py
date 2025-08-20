@@ -1,45 +1,42 @@
 from app import db
-from app.models import Autoridad
+from app.models import Alumno
 
-class AutoridadRepository:
+class AlumnoRepository:
     @staticmethod
-    def crear_autoridad(autoridad):
-        """Crea una nueva autoridad en la base de datos"""
-        db.session.add(autoridad)
+    def crear_alumno(alumno) -> Alumno:
+        """Crea un nuevo alumno en la base de datos"""
+        db.session.add(alumno)
         db.session.commit()
-        return autoridad
+        return alumno
     
     @staticmethod
-    def buscar_todas():
-        """Obtiene todas las autoridades"""
-        return Autoridad.query.all()
+    def buscar_todos() -> list[Alumno]:
+        """Obtiene todos los alumnos"""
+        return Alumno.query.all()
     
     @staticmethod
-    def buscar_por_id(autoridad_id):
-        """Obtiene una autoridad por su ID"""
-        return Autoridad.query.get(autoridad_id)
+    def buscar_por_id(alumno_id) -> Alumno | None:
+        """Obtiene un alumno por su ID"""
+        return Alumno.query.get(alumno_id)
     
     @staticmethod
-    def actualizar_autoridad(autoridad_id, autoridad):
-        """Actualiza una autoridad existente"""
-        existing_autoridad = AutoridadRepository.buscar_por_id(autoridad_id)
-        if existing_autoridad:
-            existing_autoridad.nombre = autoridad.nombre
-            existing_autoridad.descripcion = autoridad.descripcion
+    def actualizar_alumno(alumno_id, alumno) -> Alumno | None:
+        """Actualiza un alumno existente"""
+        existing_alumno = AlumnoRepository.buscar_por_id(alumno_id)
+        if existing_alumno:
+            existing_alumno.nombre = alumno.nombre
+            existing_alumno.apellido = alumno.apellido
+            existing_alumno.email = alumno.email
             db.session.commit()
-            return existing_autoridad
+            return existing_alumno
         return None
     
-    #revisar actualizar_autoridad 
-    
     @staticmethod
-    def borrar_por_id(autoridad_id):
-        """Elimina una autoridad por su ID"""
-        autoridad = AutoridadRepository.buscar_por_id(autoridad_id)
-        if autoridad:
-            db.session.delete(autoridad)
+    def borrar_por_id(alumno_id) -> bool:
+        """Elimina un alumno por su ID"""
+        alumno = AlumnoRepository.buscar_por_id(alumno_id)
+        if alumno:
+            db.session.delete(alumno)
             db.session.commit()
             return True
         return False
-    
-

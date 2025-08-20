@@ -18,15 +18,23 @@ class AlumnoService:
         return nuevo_alumno
     
     @staticmethod
-    def buscar_todos():
+    def buscar_todos()-> list[Alumno]:
         alumnos = cache.get("alumnos_todos")
         if alumnos is None:
             alumnos = AlumnoRepository.buscar_todos()
             cache.set("alumnos_todos", alumnos, timeout=60)
         return alumnos
+    
+    @staticmethod
+    def actualizar_alumno(alumno_id, alumno) -> Alumno | None:
+        actualizado = AlumnoRepository.actualizar_alumno(alumno_id, alumno)
+        if actualizado:
+            cache.delete(f"alumno_{alumno_id}")
+            cache.delete("alumnos_todos")
+        return actualizado
 
     @staticmethod
-    def buscar_alumno_id(alumno_id):
+    def buscar_por_id(alumno_id) -> Alumno | None:
         cache_key = f"alumno_{alumno_id}"
         alumno = cache.get(cache_key)
         if alumno is None:
@@ -35,7 +43,7 @@ class AlumnoService:
         return alumno
 
     @staticmethod
-    def borrar_alumno_id(alumno_id):
+    def borrar_por_id(alumno_id) -> bool:
         resultado = AlumnoRepository.borrar_alumno_id(alumno_id)
         cache.delete(f"alumno_{alumno_id}")
         cache.delete("alumnos_todos")

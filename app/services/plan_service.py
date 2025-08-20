@@ -42,7 +42,7 @@ class PlanService:
     return plan_existente
 
   @staticmethod
-  def borrar_por_id(id: int):
+  def borrar_por_id(id: int) -> bool:
     resultado = PlanRepository.borrar_por_id(id)
     cache.delete(f"plan_{id}")
     cache.delete("planes_todos")

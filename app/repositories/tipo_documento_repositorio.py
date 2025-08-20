@@ -24,7 +24,7 @@ class TipoDocumentoRepository:
         return tipo_documento_existente
 
     @staticmethod
-    def borrar_por_id(dni: int) -> TipoDocumento | None:
+    def borrar_por_id(dni: int) -> bool:
         tipo_documento = TipoDocumento.query.get(dni)
         if not tipo_documento:
             return None

@@ -6,13 +6,13 @@ class CargoRepository:
     clase de repositorio para la entidad cargo.
     """
     @staticmethod
-    def crear(cargo: Cargo):
+    def crear(cargo: Cargo) -> Cargo:
         db.session.add(cargo)
         db.session.commit()
         return cargo
 
     @staticmethod
-    def buscar_por_nombre(nombre: str) -> Cargo:
+    def buscar_por_nombre(nombre: str) -> Cargo | None:
         return Cargo.query.filter_by(nombre=nombre).first()
 
     @staticmethod
@@ -20,7 +20,7 @@ class CargoRepository:
         return Cargo.query.all()
 
     @staticmethod
-    def actualizar_cargo(cargo: Cargo) -> Cargo:
+    def actualizar_cargo(cargo: Cargo) -> Cargo | None:
         cargo_existente = db.session.merge(cargo)
         if not cargo_existente:
             return None

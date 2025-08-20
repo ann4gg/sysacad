@@ -4,14 +4,14 @@ from app import db, cache
 
 class DepartamentoService:
   @staticmethod
-  def crear_departamento(departamento: Departamento):
+  def crear_departamento(departamento: Departamento) -> Departamento:
     nuevo_departamento = DepartamentoRepository.crear_departamento(departamento)
     cache.delete("departamentos_todos")
     cache.delete(f"departamento_{nuevo_departamento.id}")
     return nuevo_departamento
 
   @staticmethod
-  def buscar_por_id(id: int):
+  def buscar_por_id(id: int) -> Departamento | None:
     cache_key = f"departamento_{id}"
     departamento = cache.get(cache_key)
     if not departamento:
@@ -20,7 +20,7 @@ class DepartamentoService:
     return departamento
 
   @staticmethod
-  def buscar_todos():
+  def buscar_todos() -> list[Departamento]:
     departamentos = cache.get("departamentos_todos")
     if not departamentos:
       departamentos = DepartamentoRepository.obtener_todos_los_departamentos()
@@ -35,7 +35,7 @@ class DepartamentoService:
     return resultado
 
   @staticmethod
-  def eliminar_departamento(id: int) -> Departamento | None:
+  def eliminar_departamento(id: int) -> bool:
     resultado = DepartamentoRepository.eliminar_departamento(id)
     cache.delete(f"departamento_{id}")
     cache.delete("departamentos_todos")

@@ -24,7 +24,7 @@ class TipoEspecialidadRepository:
         return tipo_existente
 
     @staticmethod
-    def borrar_por_id(id_tipo: int) -> TipoEspecialidad | None:
+    def borrar_por_id(id_tipo: int) -> bool:
         tipo_especialidad = TipoEspecialidad.query.get(id_tipo)
         if not tipo_especialidad:
             return None

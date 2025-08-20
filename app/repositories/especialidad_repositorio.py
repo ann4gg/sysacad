@@ -23,7 +23,7 @@ class EspecialidadRepository:
         return especialidad_existente
 
     @staticmethod
-    def borrar_por_id(id_especialidad: int) -> Especialidad:
+    def borrar_por_id(id_especialidad: int) -> bool:
         especialidad = Especialidad.query.get(id_especialidad)
         if not especialidad:
             return None

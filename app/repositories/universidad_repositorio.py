@@ -45,7 +45,7 @@ class UniversidadRepository:
         return universidad_existente
 
     @staticmethod
-    def borrar_universidad(id: int) -> Universidad | None:
+    def borrar_universidad(id: int) -> bool:
         """
         Borra una universidad por su ID.
         :param id: ID de la universidad a borrar.

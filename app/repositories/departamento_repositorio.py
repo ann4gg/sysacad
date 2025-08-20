@@ -25,7 +25,7 @@ class DepartamentoRepository:
         return departamento_existente
 
     @staticmethod
-    def borrar_por_id(id_departamento: int) -> Departamento | None:
+    def borrar_por_id(id_departamento: int) -> bool:
         departamento = Departamento.query.get(id_departamento)
         if not departamento:
             return None

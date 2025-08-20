@@ -4,14 +4,14 @@ from app import db, cache
 class MateriaService:
     
     @staticmethod
-    def crear(materia: Materia):
+    def crear(materia: Materia) -> Materia:
         nuevo_materia = MateriaRepository.crear(materia)
         cache.delete("materias_todas")
         cache.delete(f"materia_{nuevo_materia.id}")
         return nuevo_materia
     
     @staticmethod
-    def buscar_por_id(id: int):
+    def buscar_por_id(id: int) -> Materia | None:
         cache_key = f"materia_{id}"
         materia = cache.get(cache_key)
         if not materia:
@@ -28,15 +28,15 @@ class MateriaService:
         return materias
 
     @staticmethod
-    def actualizar( id: int,materia: Materia):
+    def actualizar( id: int,materia: Materia) -> Materia | None:
         resultado = MateriaRepository.actualizar(id,materia)
         cache.delete(f"materia_{id}")
         cache.delete("materias_todas")
         return resultado
 
     @staticmethod
-    def borrar_por_id(id: int):
+    def borrar_por_id(id: int) -> bool:
         resultado = MateriaRepository.borrar(id)
         cache.delete(f"materia_{id}")
         cache.delete("materias_todas")
-        return resultado
+        return bool(resultado)

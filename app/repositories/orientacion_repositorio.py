@@ -27,7 +27,7 @@ class OrientacionRepository:
         return orientacion_existente
 
     @staticmethod
-    def borrar_por_id(id_orientacion: int) -> Orientacion | None:
+    def borrar_por_id(id_orientacion: int) -> bool:
         orientacion = Orientacion.query.get(id_orientacion)
         if not orientacion:
             return None

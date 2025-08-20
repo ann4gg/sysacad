@@ -29,14 +29,14 @@ class CargoService:
         return cargos
 
     @staticmethod
-    def actualizar_cargo(id: int, cargo: Cargo):
+    def actualizar_cargo(id: int, cargo: Cargo) -> Cargo | None:
         resultado = CargoRepository.actualizar_cargo(id, cargo)
         cache.delete(f"cargo_{id}")
         cache.delete("cargos_todos")
         return resultado
 
     @staticmethod
-    def borrar_por_id(id: int):
+    def borrar_por_id(id: int) -> bool:
         resultado = CargoRepository.borrar_por_id(id)
         cache.delete(f"cargo_{id}")
         cache.delete("cargos_todos")

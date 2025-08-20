@@ -23,7 +23,7 @@ class PlanRepository:
         return plan_existente
 
     @staticmethod
-    def borrar_por_id(id_plan: int) -> Plan | None:
+    def borrar_por_id(id_plan: int) -> bool:
         plan = Plan.query.get(id_plan)
         if not plan:
             return None

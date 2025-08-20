@@ -29,7 +29,7 @@ class CategoriaCargoRepository:
         db.session.commit()
         return categoria_existente
     @staticmethod
-    def borrar_por_id(id_categoria: int) -> CategoriaCargo | None:
+    def borrar_por_id(id_categoria: int) -> bool:
         categoria_cargo = CategoriaCargo.query.get(id_categoria)
         if not categoria_cargo:
             return None

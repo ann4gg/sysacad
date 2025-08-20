@@ -23,7 +23,7 @@ class MateriaRepository:
         return materia_existente
 
     @staticmethod
-    def borrar_por_id(id_materia: int) -> Materia | None:
+    def borrar_por_id(id_materia: int) -> bool:
         materia = Materia.query.get(id_materia)
         if not materia:
             return None

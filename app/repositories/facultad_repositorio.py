@@ -25,7 +25,7 @@ class FacultadRepository:
         return facultad_existente
 
     @staticmethod
-    def borrar_por_id(id_facultad: int) -> Facultad | None:
+    def borrar_por_id(id_facultad: int) -> bool:
         facultad = Facultad.query.get(id_facultad)
         if not facultad:
             return None

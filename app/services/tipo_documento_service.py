@@ -35,7 +35,7 @@ class TipoDocumentoService:
         return resultado
 
     @staticmethod
-    def borrar_por_id(dni: int) -> TipoDocumento | None:
+    def borrar_por_id(dni: int) -> bool:
         resultado = TipoDocumentoRepository.borrar_por_id(dni)
         cache.delete(f"tipo_documento_{dni}")
         cache.delete("tipos_documento_todos")

@@ -5,14 +5,14 @@ from app import db, cache
 class TipoEspecialidadService:
 
     @staticmethod
-    def crear_tipo_especialidad(tipoespecialidad: TipoEspecialidad):
+    def crear_tipo_especialidad(tipoespecialidad: TipoEspecialidad) -> TipoEspecialidad:
         nuevo_tipoespecialidad = TipoEspecialidadRepository.crear_tipo_especialidad(tipoespecialidad)
         cache.delete("tipos_especialidad_todos")
         cache.delete(f"tipo_especialidad_{nuevo_tipoespecialidad.id}")
         return nuevo_tipoespecialidad
 
     @staticmethod
-    def buscar_por_id(id: int):
+    def buscar_por_id(id: int) -> TipoEspecialidad | None:
         cache_key = f"tipo_especialidad_{id}"
         tipoespecialidad = cache.get(cache_key)
         if not tipoespecialidad:
@@ -30,14 +30,14 @@ class TipoEspecialidadService:
         return tipos_especialidad
 
     @staticmethod
-    def actualizar_tipo_especialidad(tipoespecialidad: TipoEspecialidad, id: int):
+    def actualizar_tipo_especialidad(tipoespecialidad: TipoEspecialidad, id: int) -> TipoEspecialidad | None:
         resultado = TipoEspecialidadRepository.actualizar(tipoespecialidad, id)
         cache.delete(f"tipo_especialidad_{id}")
         cache.delete("tipos_especialidad_todos")
         return resultado
 
     @staticmethod
-    def borrar_por_id(id: int):
+    def borrar_por_id(id: int) -> bool:
         resultado = TipoEspecialidadRepository.borrar_por_id(id)
         cache.delete(f"tipo_especialidad_{id}")
         cache.delete("tipos_especialidad_todos")

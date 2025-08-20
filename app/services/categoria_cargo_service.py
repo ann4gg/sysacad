@@ -12,7 +12,7 @@ class CategoriaCargoService:
         return nueva_categoria_cargo
 
     @staticmethod
-    def buscar_por_id(id: int) -> CategoriaCargo:
+    def buscar_por_id(id: int) -> CategoriaCargo | None:
         cache_key = f"categoria_cargo_{id}"
         categoria_cargo = cache.get(cache_key)
         if categoria_cargo is None:
@@ -29,14 +29,14 @@ class CategoriaCargoService:
         return categorias_cargo
 
     @staticmethod
-    def actualizar_categoria_cargo(id: int, categoria_cargo: CategoriaCargo) -> CategoriaCargo:
+    def actualizar_categoria_cargo(id: int, categoria_cargo: CategoriaCargo) -> CategoriaCargo | None:
         resultado = CategoriaCargoRepository.actualizar_categoria_cargo(id, categoria_cargo)
         cache.delete(f"categoria_cargo_{id}")
         cache.delete("categorias_cargo_todas")
         return resultado
 
     @staticmethod
-    def borrar_por_id(id: int) -> CategoriaCargo:
+    def borrar_por_id(id: int) -> bool:
         resultado = CategoriaCargoRepository.borrar_por_id(id)
         cache.delete(f"categoria_cargo_{id}")
         cache.delete("categorias_cargo_todas")
