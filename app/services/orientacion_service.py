@@ -20,10 +20,10 @@ class OrientacionService:
     return orientacion
   
   @staticmethod
-  def buscar_todas() -> list[Orientacion]:
+  def buscar_todos() -> list[Orientacion]:
     orientaciones = cache.get("orientaciones_todas")
     if not orientaciones:
-      orientaciones = OrientacionRepository.buscar_todas()
+      orientaciones = OrientacionRepository.buscar_todos()
       cache.set("orientaciones_todas", orientaciones, timeout=60)
     return orientaciones
     

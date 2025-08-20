@@ -6,6 +6,7 @@ from app.config.config import factory
 from flask_marshmallow import Marshmallow
 from flask_migrate import Migrate
 from flask_hashids import Hashids
+#FALTA AGREGAR CACHEEEEEEEEEEEEEEEEEEEEEEEE
 
 db = SQLAlchemy()
 ma = Marshmallow()
