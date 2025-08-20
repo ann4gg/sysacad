@@ -1,5 +1,6 @@
 from app.repositories import AlumnoRepository
-from app import db
+from app import db, cache
+from app.models import Alumno
 
 """
 Debemos agregar buscar alumno por legajo y dni, tambien agregar para
@@ -10,17 +11,32 @@ class AlumnoService:
     
     @staticmethod
     def crear_alumno(alumno):
-        """
-        Crea un nuevo alumno
-        :param alumno: Objeto Alumno a crear.
-        :return: Objeto Alumno creado.
-        """
-        return AlumnoRepository.crear_alumno(alumno)
+        nuevo_alumno = AlumnoRepository.crear_alumno(alumno)
+        # Limpiar cache relacionado
+        cache.delete("alumnos_todos")
+        cache.delete(f"alumno_{nuevo_alumno.id}")
+        return nuevo_alumno
     
     @staticmethod
     def buscar_todos():
-        return AlumnoRepository.buscar_todos()
-    
+        alumnos = cache.get("alumnos_todos")
+        if alumnos is None:
+            alumnos = AlumnoRepository.buscar_todos()
+            cache.set("alumnos_todos", alumnos, timeout=60)
+        return alumnos
+
     @staticmethod
     def buscar_alumno_id(alumno_id):
-        return AlumnoRepository.buscar_alumno_id(alumno_id)
+        cache_key = f"alumno_{alumno_id}"
+        alumno = cache.get(cache_key)
+        if alumno is None:
+            alumno = AlumnoRepository.buscar_alumno_id(alumno_id)
+            cache.set(cache_key, alumno, timeout=60)
+        return alumno
+
+    @staticmethod
+    def borrar_alumno_id(alumno_id):
+        resultado = AlumnoRepository.borrar_alumno_id(alumno_id)
+        cache.delete(f"alumno_{alumno_id}")
+        cache.delete("alumnos_todos")
+        return resultado

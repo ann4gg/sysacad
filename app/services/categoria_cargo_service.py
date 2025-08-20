@@ -1,31 +1,43 @@
 from app.models import CategoriaCargo
 from app.repositories import CategoriaCargoRepository
+from app import db, cache
 
 class CategoriaCargoService:
     
     @staticmethod
     def crear_categoria_cargo(categoria_cargo: CategoriaCargo):
-        CategoriaCargoRepository.crear(categoria_cargo)
-    
+        nueva_categoria_cargo = CategoriaCargoRepository.crear_categoria_cargo(categoria_cargo)
+        cache.delete("categorias_cargo_todas")
+        cache.delete(f"categoria_cargo_{nueva_categoria_cargo.id}")
+        return nueva_categoria_cargo
+
     @staticmethod
     def buscar_por_id(id: int) -> CategoriaCargo:
-        return CategoriaCargoRepository.buscar_por_id(id)
-    
+        cache_key = f"categoria_cargo_{id}"
+        categoria_cargo = cache.get(cache_key)
+        if categoria_cargo is None:
+            categoria_cargo = CategoriaCargoRepository.buscar_por_id(id)
+            cache.set(cache_key, categoria_cargo, timeout=60)
+        return categoria_cargo
+
     @staticmethod
     def buscar_todos() -> list[CategoriaCargo]:
-        return CategoriaCargoRepository.buscar_todos()
-    
+        categorias_cargo = cache.get("categorias_cargo_todas")
+        if categorias_cargo is None:
+            categorias_cargo = CategoriaCargoRepository.buscar_todos()
+            cache.set("categorias_cargo_todas", categorias_cargo, timeout=60)
+        return categorias_cargo
+
     @staticmethod
     def actualizar_categoria_cargo(id: int, categoria_cargo: CategoriaCargo) -> CategoriaCargo:
-        categoria_cargo_existente = CategoriaCargoRepository.buscar_por_id(id)
-        if not categoria_cargo_existente:
-            return None
-        categoria_cargo_existente.nombre = categoria_cargo.nombre
-        return categoria_cargo_existente
-    
+        resultado = CategoriaCargoRepository.actualizar_categoria_cargo(id, categoria_cargo)
+        cache.delete(f"categoria_cargo_{id}")
+        cache.delete("categorias_cargo_todas")
+        return resultado
+
     @staticmethod
     def borrar_por_id(id: int) -> CategoriaCargo:
-        categoria_cargo = CategoriaCargoRepository.borrar_por_id(id)
-        if not categoria_cargo:
-            return None
-        return categoria_cargo
+        resultado = CategoriaCargoRepository.borrar_por_id(id)
+        cache.delete(f"categoria_cargo_{id}")
+        cache.delete("categorias_cargo_todas")
+        return resultado

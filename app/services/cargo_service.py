@@ -1,26 +1,43 @@
 from app.repositories import CargoRepository
-from app import db
+from app import db, cache
+from app.models import Cargo
 
 class CargoService:
     
     @staticmethod
     def crear_cargo(cargo: Cargo) -> Cargo:
-        return CargoRepository.crearCargo(cargo)
-    
+        nuevo_cargo = CargoRepository.crear_cargo(cargo)
+        cache.delete("cargos_todos")
+        cache.delete(f"cargo_{nuevo_cargo.id}")
+        return nuevo_cargo
+
     @staticmethod
     def buscar_cargo_por_id(id: int) -> Cargo | None:
-        return CargoRepository.buscar_cargo_por_id(id)  
-    
+        cache_key = f"cargo_{id}"
+        cargo = cache.get(cache_key)
+        if cargo is None:
+            cargo = CargoRepository.buscar_cargo_por_id(id)
+            cache.set(cache_key, cargo, timeout=60)
+        return cargo
+
     @staticmethod
-    def listar_cargos() -> list[Cargo]:
-        return CargoRepository.listar_cargo()
-    
+    def buscar_todos() -> list[Cargo]:
+        cargos = cache.get("cargos_todos")
+        if cargos is None:
+            cargos = CargoRepository.listar_cargo()
+            cache.set("cargos_todos", cargos, timeout=60)
+        return cargos
+
     @staticmethod
     def actualizar_cargo(id: int, cargo: Cargo):
-        cargo_existente = CargoRepository.buscar_cargo_por_id(id)
-        if not cargo_existente:
-            return None
-        
+        resultado = CargoRepository.actualizar_cargo(id, cargo)
+        cache.delete(f"cargo_{id}")
+        cache.delete("cargos_todos")
+        return resultado
+
     @staticmethod
-    def borrar_por_id(id: int): 
-        return CategoriaCargoRepository.borrar_por_id(id)
+    def borrar_por_id(id: int):
+        resultado = CargoRepository.borrar_por_id(id)
+        cache.delete(f"cargo_{id}")
+        cache.delete("cargos_todos")
+        return resultado

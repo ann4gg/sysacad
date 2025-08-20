@@ -1,26 +1,43 @@
 from app.models import Autoridad
 from app.repositories import AutoridadRepository
+from app import db, cache
 
 class AutoridadService:
     
     @staticmethod
     def crear_autoridad(autoridad: Autoridad):
-        AutoridadRepository.crear_autoridad(autoridad)
-        return autoridad
-    
+        nueva_autoridad = AutoridadRepository.crear_autoridad(autoridad)
+        cache.delete("autoridades_todas")
+        cache.delete(f"autoridad_{nueva_autoridad.id}")
+        return nueva_autoridad
+
     @staticmethod
     def buscar_todas():
-        return AutoridadRepository.buscar_todas()
+        autoridades = cache.get("autoridades_todas")
+        if autoridades is None:
+            autoridades = AutoridadRepository.buscar_todas()
+            cache.set("autoridades_todas", autoridades, timeout=60)
+        return autoridades
 
     @staticmethod
     def buscar_por_id(id: int):
-        return AutoridadRepository.buscar_por_id(id)
-    
+        cache_key = f"autoridad_{id}"
+        autoridad = cache.get(cache_key)
+        if autoridad is None:
+            autoridad = AutoridadRepository.buscar_por_id(id)
+            cache.set(cache_key, autoridad, timeout=60)
+        return autoridad
+
     @staticmethod
-    def actualizar_autoridad( id: int,autoridad: Autoridad):
-        return AutoridadRepository.actualizar_autoridad(id,autoridad)
-    
+    def actualizar_autoridad(id: int, autoridad: Autoridad):
+        resultado = AutoridadRepository.actualizar_autoridad(id, autoridad)
+        cache.delete(f"autoridad_{id}")
+        cache.delete("autoridades_todas")
+        return resultado
+
     @staticmethod
     def borrar_autoridad(id: int):
-        return AutoridadRepository.borrar_autoridad(id)
-
+        resultado = AutoridadRepository.borrar_autoridad(id)
+        cache.delete(f"autoridad_{id}")
+        cache.delete("autoridades_todas")
+        return resultado

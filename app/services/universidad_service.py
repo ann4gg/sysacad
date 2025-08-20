@@ -21,3 +21,4 @@ class UniversidadService:
   
   def borrar_universidad(id: int):
     universidad= UniversidadRepository.borrar_universidad(id)
+    return universidad

@@ -1,19 +1,42 @@
 from app.models import Departamento
 from app.repositories import DepartamentoRepository
+from app import db, cache
 
 class DepartamentoService:
   @staticmethod
   def crear_departamento(departamento: Departamento):
-    DepartamentoRepository.crear_departamento(departamento)
+    nuevo_departamento = DepartamentoRepository.crear_departamento(departamento)
+    cache.delete("departamentos_todos")
+    cache.delete(f"departamento_{nuevo_departamento.id}")
+    return nuevo_departamento
+
+  @staticmethod
+  def buscar_por_id(id: int):
+    cache_key = f"departamento_{id}"
+    departamento = cache.get(cache_key)
+    if not departamento:
+      departamento = DepartamentoRepository.buscar_por_id(id)
+      cache.set(cache_key, departamento)
     return departamento
 
-  def buscar_departamento(id: int):
-    departamento = DepartamentoRepository.buscar_departamento(id)
-    return departamento
-    
-  def actualizar_departamento(departamento: Departamento, id: int):
-    DepartamentoRepository.actualizar_departamento(departamento, id)
-    return departamento
-  
-  def eliminar_departamento(id: int):
-    departamento = DepartamentoRepository.eliminar_departamento(id)
+  @staticmethod
+  def buscar_todos():
+    departamentos = cache.get("departamentos_todos")
+    if not departamentos:
+      departamentos = DepartamentoRepository.obtener_todos_los_departamentos()
+      cache.set("departamentos_todos", departamentos, timeout=60)
+    return departamentos
+
+  @staticmethod
+  def actualizar_departamento(departamento: Departamento, id: int) -> Departamento | None:
+    resultado = DepartamentoRepository.actualizar_departamento(departamento, id)
+    cache.delete(f"departamento_{id}")
+    cache.delete("departamentos_todos")
+    return resultado
+
+  @staticmethod
+  def eliminar_departamento(id: int) -> Departamento | None:
+    resultado = DepartamentoRepository.eliminar_departamento(id)
+    cache.delete(f"departamento_{id}")
+    cache.delete("departamentos_todos")
+    return resultado
