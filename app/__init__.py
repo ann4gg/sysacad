@@ -2,16 +2,20 @@ import logging
 from flask import Flask
 import os
 from flask_sqlalchemy import SQLAlchemy
+from app.config import cache_config
 from app.config.config import factory
 from flask_marshmallow import Marshmallow
 from flask_migrate import Migrate
 from flask_hashids import Hashids
+from flask_caching import Cache
+from app.route import RouteApp
 #FALTA AGREGAR CACHEEEEEEEEEEEEEEEEEEEEEEEE
 
 db = SQLAlchemy()
 ma = Marshmallow()
 migrate = Migrate()
 hashids = Hashids()
+cache = Cache()
 
 def create_app() -> Flask:
     """
@@ -26,7 +30,10 @@ def create_app() -> Flask:
     
     db.init_app(app)
     hashids.init_app(app)
-
+    cache.init_app(app, config=cache_config)
+    route = RouteApp()
+    route.init_app(app)
+    
     @app.shell_context_processor    
     def ctx():
         return {"app": app}

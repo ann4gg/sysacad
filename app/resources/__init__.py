@@ -1,4 +1,4 @@
-from .home import home
+from .home import home_bp
 from .universidad_resource import universidad_bp
 from .facultad_resource import facultad_bp
 from .autoridad_resource import autoridad_bp
@@ -14,3 +14,4 @@ from .orientacion_resource import orientacion_bp
 from .especialidad_resource import especialidad_bp
 from .categoria_cargo_resource import categoria_cargo_bp
 from .materia_resource import materia_bp
+from .certificado_resource import certificado_bp
