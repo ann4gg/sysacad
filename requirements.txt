@@ -17,3 +17,4 @@ Flask-Hashids==1.0.3
 Flask-Caching==2.0.0
 docxtpl==0.20.1
 docx2pdf==0.1.8
+redis==6.4.0

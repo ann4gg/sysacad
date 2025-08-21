@@ -1,6 +1,4 @@
 from flask import Flask
-from pytest import Class
-
 
 class RouteApp:
     def init_app(self, app: Flask) -> None:

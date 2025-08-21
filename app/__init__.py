@@ -2,14 +2,13 @@ import logging
 from flask import Flask
 import os
 from flask_sqlalchemy import SQLAlchemy
-from app.config import cache_config
+from app.config.cache_config import cache_config
 from app.config.config import factory
 from flask_marshmallow import Marshmallow
 from flask_migrate import Migrate
 from flask_hashids import Hashids
-from flask_caching import Cache
 from app.route import RouteApp
-#FALTA AGREGAR CACHEEEEEEEEEEEEEEEEEEEEEEEE
+from flask_caching import Cache
 
 db = SQLAlchemy()
 ma = Marshmallow()
