@@ -1,6 +1,6 @@
 # SYSACAD
 
-Este proyecto es una API REST desarrollada con Flask y se ha construido bajo la filosofia TDD
+Este proyecto es una API desarrollada con Flask y se ha construido bajo la filosofia TDD
 su objetivo es gestionar usuarios y sus tareas
 
 ## Tecnologías
@@ -8,8 +8,6 @@ su objetivo es gestionar usuarios y sus tareas
 **Python:** lenguaje de programación principal
 
 **Flask:** framework utilizado para el backend.
-
-**HTML5, CSS3:** framework utilizado para el frontend.
 
 **SQLAlchemy:** ORM (Object-Relational Mapping) para la interacción con la base de datos.
 
@@ -22,7 +20,7 @@ Backend:
 
 Para ejecutar este proyecto debe tener instalado Python 3.12.
 
-Una vez clonado el repositorio. Lo primero que deberá hacer es ingresar a la carpeta backend y crear un archivo ".env" siguiendo lo mostrado en el archivo "env_example".
+Una vez clonado el repositorio. Lo primero que deberá hacer es ingresar a la carpeta sysAcad y crear un archivo ".env" siguiendo lo mostrado en el archivo "env_example".
 
 Crear un entorno virtual.
 ```bash
