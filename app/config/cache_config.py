@@ -16,3 +16,6 @@ cache_config={
     'CACHE_REDIS_PASSWORD': os.environ.get('REDIS_PASSWORD'), 
     'CACHE_KEY_PREFIX': 'flask_' 
 }
+password = os.environ.get('REDIS_PASSWORD')
+if password:  # Para que no pida password redis
+    cache_config['CACHE_REDIS_PASSWORD'] = password
