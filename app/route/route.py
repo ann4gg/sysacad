@@ -5,7 +5,7 @@ class RouteApp:
         from app.resources import (alumno_bp, autoridad_bp, cargo_bp, categoria_cargo_bp, 
                                 departamento_bp, especialidad_bp, facultad_bp, grado_bp, home_bp, 
                                 materia_bp, orientacion_bp, plan_bp, tipo_dedicacion_bp, tipo_documento_bp,
-                                tipo_especialidad_bp, universidad_bp, certificado_bp)
+                                tipo_especialidad_bp, universidad_bp, certificado_bp, ficha_alumno_bp)
         app.register_blueprint(alumno_bp, url_prefix='/api/alumnos')
         app.register_blueprint(autoridad_bp, url_prefix='/api/autoridades')
         app.register_blueprint(cargo_bp, url_prefix='/api/cargos')
@@ -23,3 +23,4 @@ class RouteApp:
         app.register_blueprint(tipo_especialidad_bp, url_prefix='/api/tipos-especialidad')
         app.register_blueprint(universidad_bp, url_prefix='/api/universidades')
         app.register_blueprint(certificado_bp, url_prefix='/api/certificados')
+        app.register_blueprint(ficha_alumno_bp, url_prefix='/api/fichas-alumno')
